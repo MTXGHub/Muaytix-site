@@ -903,6 +903,10 @@ the stadium, not copy. They can be used on any page.
     not the same thing and is allowed.
   - **"About 55% of MuayTix guests book Club Class."** His own wording for the
     same fact as "55 per cent of bookings". Use either.
+- **The stadium watcher's source is updated by hand (Jason, 29 November 2026).** The stadium sheet it reads is
+  not automated; a person updates it. So a Stop Sale can reach us late or never (a LEO sale slipped in on 28 Nov for
+  12 Dec because of it). Never call the watcher live or real time, and when a class matters, say what the watcher last
+  saw and when, not that the stadium "has not stopped sale".
 - **How MuayTix seats guests, and the headline planned around it. Said by Jason
   on 5 October 2026. A plan, not yet authorised for any page.**
   - **Seat selection by the guest has been tried and went badly.** Some guests

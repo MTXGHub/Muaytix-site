@@ -141,3 +141,7 @@ stadium's technical side is thin, and he does not want to risk breaking anything
 is ever revisited: read-only, Events and Log tabs only, preferably "publish to the web" so no login is shared, and
 ask first whether any column holds seat counts or a Stop Sale reason, which is the thing that would change trading.
 The watcher only reads the tracker (one request about every 3 minutes) and never writes anything to the stadium.
+
+## The source is updated by hand (Jason, 29 November 2026)
+
+The stadium's status sheet that the watcher reads is **not automated: a person at the stadium updates it by hand**. So the watcher is only as current as that person, and a Stop Sale can reach us hours late or not at all. Example: Sat 12 Dec, a LEO booking slipped in on 28 Nov because no LEO Stop Sale had been entered. Jason's view: the watcher still cuts bookings for full sections, but it is not the real-time feed the business needs (see stadium-availability-feed.md). Never describe the watcher as live, and when a night matters, trust Jason's own check of Ticketmelon over the watcher.
