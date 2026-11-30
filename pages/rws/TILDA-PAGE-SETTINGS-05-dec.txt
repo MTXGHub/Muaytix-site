@@ -1,0 +1,26 @@
+TILDA PAGE SETTINGS, RWS, Saturday 5 December 2026
+Page address:  /rws/2026-12-05
+
+These are Tilda page settings, not part of the HTML block. Paste each one into
+the matching field under Settings on the page.
+
+Same wording as the 3 October page with the date changed. The description line
+is unchanged.
+---------------------------------------------------------------------------
+TITLE
+Rajadamnern World Series, Saturday 5 December 2026
+
+DESCRIPTION
+Rajadamnern World Series at Rajadamnern Stadium, Bangkok. Doors 6:00 PM,
+first bout 7:10 PM. Scores shown after every round.
+
+OG TITLE
+Rajadamnern World Series, Saturday 5 December 2026
+
+OG DESCRIPTION
+Rajadamnern World Series at Rajadamnern Stadium, Bangkok. Doors 6:00 PM,
+first bout 7:10 PM. Scores shown after every round.
+
+CANONICAL
+https://muaytix.com/rws/2026-12-05
+---------------------------------------------------------------------------
