@@ -82,6 +82,65 @@ sub('Choose GBP, USD, EUR, AUD, CNY or THB in the booking widget, and Stripe Che
     'Third Class tickets are charged in GBP only. Stripe Checkout will show the payment methods available for your country and device. You are not limited to one way of paying.',
     'currency answer in the page data');
 
+
+/* ---- desktop layout rework (Jason, 30 November 2026: "amateur... rework it") ------------------ */
+/* Root cause, reproduced here by wrapping the block in a centred container like Tilda's:
+ * the page never set text-align, so on Tilda everything inherited centre. Headings centred
+ * while the 68ch paragraphs sat in a left-hand box with centred lines, the timeline columns
+ * centred inside their cells, and the fight schedule hugged the left with nothing on the right.
+ * Fix: the block is explicitly left aligned; the booking widget keeps the centring it had. */
+sub('.mtx-rws p, .mtx-rws h1, .mtx-rws h2, .mtx-rws h3, .mtx-rws ul, .mtx-rws ol { margin: 0; padding: 0; }',
+    '.mtx-rws p, .mtx-rws h1, .mtx-rws h2, .mtx-rws h3, .mtx-rws ul, .mtx-rws ol { margin: 0; padding: 0; }\n' +
+    '.mtx-rws { text-align: left; }\n' +
+    '.mtx-rws .muaytix-ticket-selector { text-align: center; }',
+    'text alignment: the block is left aligned, the widget keeps its centring');
+
+/* One band for "the event" and the schedule: words on the left, the schedule beside them. */
+const sc0 = s.indexOf("<h2>Saturday's fight schedule</h2>");
+const secStart = s.lastIndexOf('  <section', sc0);
+const secEnd = s.indexOf('  </section>', sc0) + '  </section>\n'.length;
+if (sc0 === -1 || secStart === -1) throw new Error('schedule section not found');
+s = s.slice(0, secStart) + s.slice(secEnd);
+applied.push('1x  separate schedule band removed (it moves beside "the event")');
+
+sub('<div class="mtx-rws__shell">\n      <span class="mtx-rws__kicker">The event</span>',
+    '<div class="mtx-rws__shell">\n      <div class="mtx-rws__split">\n      <div class="mtx-rws__splittext">\n      <span class="mtx-rws__kicker">The event</span>',
+    'event band opens as two columns');
+sub('<a class="mtx-rws__tlink" href="/rws/">New to RWS? Read what to expect &rarr;</a>\n    </div>\n  </section>',
+    `<a class="mtx-rws__tlink" href="/rws/">New to RWS? Read what to expect &rarr;</a>
+      </div>
+      <div class="mtx-rws__splitfig">
+        <span class="mtx-rws__kicker"><span class="mtx-rws-v-tonight">Tonight</span><span class="mtx-rws-v-default">This Saturday</span> &middot; Sat 5 Dec 2026</span>
+        <h3>Saturday's fight schedule</h3>
+        <div class="mtx-rws__schedule"><img src="${SCHED_URL}" alt="${SCHED_ALT}" width="1600" height="2000" loading="lazy" decoding="async"></div>
+        <p class="mtx-rws__note">Fighters and running order are as announced by Rajadamnern Stadium and may be subject to late change.</p>
+      </div>
+      </div>
+    </div>
+  </section>`,
+    'event band closes with the fight schedule beside the words');
+
+
+const cssA = s.indexOf('.mtx-rws__schedule { margin-top: 30px;');
+const cssB = s.indexOf('\n', s.indexOf('.mtx-rws .mtx-rws__schedule img {', cssA)) + 1;
+if (cssA === -1 || cssB < cssA) throw new Error('schedule css not found');
+s = s.slice(0, cssA) +
+`.mtx-rws__split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 520px); gap: clamp(32px, 5vw, 76px); align-items: center; }
+.mtx-rws__splittext { min-width: 0; }
+.mtx-rws__splitfig { min-width: 0; }
+.mtx-rws__splitfig h3 { margin-top: 6px; font-size: clamp(22px, 2.4vw, 30px); }
+.mtx-rws__schedule { margin-top: 18px; }
+.mtx-rws .mtx-rws__schedule img { display: block; width: 100%; max-width: 100%; height: auto; border: 1px solid var(--rws-line); box-shadow: 0 10px 30px rgba(0,0,0,.12); }
+@media (max-width: 860px) { .mtx-rws__split { grid-template-columns: 1fr; align-items: start; } .mtx-rws__splitfig { max-width: 520px; } }
+@media (min-width: 1100px) { .mtx-rws .mtx-rws__trustgrid { grid-template-columns: repeat(5, minmax(0, 1fr)); } .mtx-rws .mtx-rws__trustcard { padding: 24px 18px 22px; } }
+` + s.slice(cssB);
+applied.push('1x  styles for the two-column band; trust cards in one row of five on wide screens');
+
+
+/* "Usually much sooner" breaks Jason's rule of 8 November 2026: tickets arrive "within 24 hours", nothing else about timing. Words removed, none added. */
+sub('within 24 hours, usually much sooner, ready to scan at the gate.', 'within 24 hours, ready to scan at the gate.', 'delivery card: "usually much sooner" removed');
+sub('within 24 hours of booking and usually much sooner.', 'within 24 hours of booking.', 'ticket answer, visible and in the page data: "usually much sooner" removed');
+
 writeFileSync(OUT, s);
 writeFileSync(PASTE, s);
 console.log(applied.join('\n'));

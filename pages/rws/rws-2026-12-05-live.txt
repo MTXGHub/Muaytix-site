@@ -27,6 +27,8 @@
   -webkit-font-smoothing: antialiased;
 }
 .mtx-rws p, .mtx-rws h1, .mtx-rws h2, .mtx-rws h3, .mtx-rws ul, .mtx-rws ol { margin: 0; padding: 0; }
+.mtx-rws { text-align: left; }
+.mtx-rws .muaytix-ticket-selector { text-align: center; }
 .mtx-rws ul, .mtx-rws ol { list-style: none; }
 .mtx-rws img { max-width: 100%; display: block; }
 .mtx-rws__shell { width: min(100% - 40px, 1180px); margin: 0 auto; }
@@ -163,8 +165,14 @@
 }
 .mtx-rws .mtx-rws__pending { margin-top: 28px; }
 
-.mtx-rws__schedule { margin-top: 30px; max-width: 640px; }
-.mtx-rws .mtx-rws__schedule img { display: block; width: 100%; max-width: 100%; height: auto; border: 1px solid rgba(255,255,255,.14); }
+.mtx-rws__split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 520px); gap: clamp(32px, 5vw, 76px); align-items: center; }
+.mtx-rws__splittext { min-width: 0; }
+.mtx-rws__splitfig { min-width: 0; }
+.mtx-rws__splitfig h3 { margin-top: 6px; font-size: clamp(22px, 2.4vw, 30px); }
+.mtx-rws__schedule { margin-top: 18px; }
+.mtx-rws .mtx-rws__schedule img { display: block; width: 100%; max-width: 100%; height: auto; border: 1px solid var(--rws-line); box-shadow: 0 10px 30px rgba(0,0,0,.12); }
+@media (max-width: 860px) { .mtx-rws__split { grid-template-columns: 1fr; align-items: start; } .mtx-rws__splitfig { max-width: 520px; } }
+@media (min-width: 1100px) { .mtx-rws .mtx-rws__trustgrid { grid-template-columns: repeat(5, minmax(0, 1fr)); } .mtx-rws .mtx-rws__trustcard { padding: 24px 18px 22px; } }
 .mtx-rws__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 28px; }
 .mtx-rws__card { position: relative; background: #fff; border: 1px solid var(--rws-line); padding: 0 24px 26px; overflow: hidden; }
 .mtx-rws__card p { margin-top: 10px !important; color: var(--rws-muted); font-size: 16px; }
@@ -385,11 +393,21 @@
 
   <section class="mtx-rws__band">
     <div class="mtx-rws__shell">
+      <div class="mtx-rws__split">
+      <div class="mtx-rws__splittext">
       <span class="mtx-rws__kicker">The event</span>
       <h2>Bangkok's biggest Saturday night in Muay Thai</h2>
       <p>On Saturday 5 December, Rajadamnern Stadium hosts Thai and international fighters on the same card. Regular bouts run three rounds, championship contests run five, and the scores go up on the screens after every round, so you can follow every fight without knowing the sport.</p>
       <p>The full arena production, the dome show and a mixed Thai and international crowd make Saturday the most complete night to see live Muay Thai in Bangkok.</p>
       <a class="mtx-rws__tlink" href="/rws/">New to RWS? Read what to expect &rarr;</a>
+      </div>
+      <div class="mtx-rws__splitfig">
+        <span class="mtx-rws__kicker"><span class="mtx-rws-v-tonight">Tonight</span><span class="mtx-rws-v-default">This Saturday</span> &middot; Sat 5 Dec 2026</span>
+        <h3>Saturday's fight schedule</h3>
+        <div class="mtx-rws__schedule"><img src="https://static.tildacdn.com/tila3331-3432-4239-a663-323839323238/5_DEC_2026.png" alt="RWS fight schedule for Saturday 5 December 2026 at Rajadamnern Stadium, Bangkok. Doors open 6:00 PM, event start 7:10 PM, with the Kan Nakamura vs Samingdet Lightweight World Championship superfight." width="1600" height="2000" loading="lazy" decoding="async"></div>
+        <p class="mtx-rws__note">Fighters and running order are as announced by Rajadamnern Stadium and may be subject to late change.</p>
+      </div>
+      </div>
     </div>
   </section>
 
@@ -445,16 +463,6 @@
     </div>
   </section>
 
-  <section class="mtx-rws__band">
-    <div class="mtx-rws__shell">
-      <span class="mtx-rws__kicker"><span class="mtx-rws-v-tonight">Tonight</span><span class="mtx-rws-v-default">This Saturday</span> &middot; Sat 5 Dec 2026</span>
-      <h2>Saturday's fight schedule</h2>
-
-      <div class="mtx-rws__schedule"><img src="https://static.tildacdn.com/tila3331-3432-4239-a663-323839323238/5_DEC_2026.png" alt="RWS fight schedule for Saturday 5 December 2026 at Rajadamnern Stadium, Bangkok. Doors open 6:00 PM, event start 7:10 PM, with the Kan Nakamura vs Samingdet Lightweight World Championship superfight." width="1600" height="2000" loading="lazy" decoding="async"></div>
-
-      <p class="mtx-rws__note">Fighters and running order are as announced by Rajadamnern Stadium and may be subject to late change.</p>
-    </div>
-  </section>
 
 
   <section class="mtx-rws__band mtx-rws__band--paper" id="seating">
@@ -622,7 +630,7 @@
         <article class="mtx-rws__trustcard">
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM18 18h3v3h-3z"/></svg>
           <h3>QR ticket delivery</h3>
-          <p>Your mobile ticket arrives by email within 24 hours, usually much sooner, ready to scan at the gate.</p>
+          <p>Your mobile ticket arrives by email within 24 hours, ready to scan at the gate.</p>
         </article>
         <article class="mtx-rws__trustcard">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
@@ -648,7 +656,7 @@
         </details>
         <details>
           <summary>How will I receive my ticket?</summary>
-          <p>By email, as a named e-ticket with a QR code, within 24 hours of booking and usually much sooner. Check spam or junk if you cannot see it.</p>
+          <p>By email, as a named e-ticket with a QR code, within 24 hours of booking. Check spam or junk if you cannot see it.</p>
         </details>
         <details>
           <summary>Can I choose my exact seat or request a particular seating area?</summary>
@@ -752,7 +760,7 @@
     {
       "@type": "Question",
       "name": "How will I receive my ticket?",
-      "acceptedAnswer": { "@type": "Answer", "text": "By email, as a named e-ticket with a QR code, within 24 hours of booking and usually much sooner. Check spam or junk if you cannot see it." }
+      "acceptedAnswer": { "@type": "Answer", "text": "By email, as a named e-ticket with a QR code, within 24 hours of booking. Check spam or junk if you cannot see it." }
     },
     {
       "@type": "Question",
