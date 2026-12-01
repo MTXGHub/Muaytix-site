@@ -70,18 +70,13 @@ s = s.slice(0, css0) +
   s.slice(css2);
 applied.push('1x  poster grid styles replaced by one-picture styles');
 
-/* ---- the currency answer -------------------------------------------------- */
-/* It listed CNY and THB, which guests cannot choose, and said "Paying in a currency you know...",
- * which is not true when Third Class is GBP only. Third Class is the only class on sale for this night. */
-sub('<p>Choose GBP, USD, EUR, AUD, CNY or THB in the booking widget, and Stripe Checkout will show the payment methods available for your country, currency and device. You are not limited to one way of paying.</p>',
-    '<p>Third Class tickets are charged in GBP only. Stripe Checkout will show the payment methods available for your country and device. You are not limited to one way of paying.</p>',
-    'currency answer, first paragraph');
-sub(' Paying in a currency you know also means you can see what you are spending without working out the baht yourself.</p>', '</p>',
-    'currency answer, last sentence of the third paragraph');
-sub('Choose GBP, USD, EUR, AUD, CNY or THB in the booking widget, and Stripe Checkout will show the payment methods available for your country, currency and device. You are not limited to one way of paying.',
-    'Third Class tickets are charged in GBP only. Stripe Checkout will show the payment methods available for your country and device. You are not limited to one way of paying.',
-    'currency answer in the page data');
-
+/* ---- the currency answer (Jason, 1 December 2026) --------------------------------------------- */
+/* The old answer listed CNY and THB, which guests cannot choose. Jason: the currencies accepted are GBP, USD,
+ * EUR and AUD, and he is switching those on for this night's Third Class (a database change, separate).
+ * The rest of the answer is the page's own wording. */
+sub('Choose GBP, USD, EUR, AUD, CNY or THB in the booking widget, and Stripe Checkout will show the payment methods available for your country, currency and device.',
+    'Choose GBP, USD, EUR or AUD in the booking widget, and Stripe Checkout will show the payment methods available for your country, currency and device.',
+    'currency answer: the four currencies accepted, in the answer and in the page data');
 
 /* ---- desktop layout rework (Jason, 30 November 2026: "amateur... rework it") ------------------ */
 /* Root cause, reproduced here by wrapping the block in a centred container like Tilda's:
@@ -156,6 +151,31 @@ sub('<p class="mtx-rws__lede">Choose your tickets for Saturday 5 December.</p>',
 sub('.mtx-rws__panel { margin-top: 30px;',
     '.mtx-rws .mtx-rws__fullnote { margin-top: 18px; max-width: 68ch; padding: 13px 18px; border-left: 4px solid var(--rws-red); background: #1C1C1F; color: #fff; font-size: 17px; }\n.mtx-rws__panel { margin-top: 30px;',
     'style for that line');
+
+
+/* ---- Jason, 1 December 2026: a new first question, and a fuller delivery answer ---------------- */
+const WHY_Q = 'Why does MuayTix still have tickets when the stadium says it is sold out?';
+const WHY_A = "We know some of our guests prefer to book at the last minute. So we always pre-book an allocation of tickets with Rajadamnern Stadium well before the event sells out. We hold these tickets specifically for last-minute bookings made in the days leading up to RWS events. That is why we can have tickets available when the stadium's own sales channels show none left.";
+sub('<div class="mtx-rws__faq">\n        <details>',
+    `<div class="mtx-rws__faq">\n        <details>\n          <summary>${WHY_Q}</summary>\n          <p>${WHY_A.replace(/'/g, '&#39;')}</p>\n        </details>\n        <details>`,
+    'new first question: why MuayTix has tickets when the stadium is sold out');
+sub('"mainEntity": [\n    {',
+    `"mainEntity": [\n    {\n      "@type": "Question",\n      "name": "${WHY_Q}",\n      "acceptedAnswer": { "@type": "Answer", "text": "${WHY_A}" }\n    },\n    {`,
+    'the same question in the page data');
+
+const DEL_P = [
+  '<strong>RWS tickets are guaranteed.</strong> These are tickets we already hold from our pre-booked allocation, so there is nothing to worry about.',
+  'Your ticket arrives by email, as a named e-ticket with a QR code. Please allow 24 hours for delivery. Most guests receive it much sooner, but it will always be with you within 24 hours.',
+  'Please use the email address you want the ticket sent to when you make your booking. If you can, do not use a company email address, because security filters can sometimes stop the ticket getting through. Check spam or junk if you cannot see it.',
+  'There is no need to contact us on WhatsApp. Your ticket is guaranteed and will be with you within 24 hours.',
+];
+const plain = t => t.replace(/<[^>]+>/g, '');
+sub('<p>By email, as a named e-ticket with a QR code, within 24 hours of booking. Check spam or junk if you cannot see it.</p>',
+    DEL_P.map(t => `<p>${t}</p>`).join('\n          '),
+    'delivery answer: guaranteed, 24 hours, which email to use, no need for WhatsApp');
+sub('By email, as a named e-ticket with a QR code, within 24 hours of booking. Check spam or junk if you cannot see it.',
+    DEL_P.map(plain).join(' '),
+    'the same answer in the page data');
 
 writeFileSync(OUT, s);
 writeFileSync(PASTE, s);

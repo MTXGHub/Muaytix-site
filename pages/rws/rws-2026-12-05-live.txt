@@ -580,12 +580,19 @@
       <h2>Saturday's tickets, answered</h2>
       <div class="mtx-rws__faq">
         <details>
+          <summary>Why does MuayTix still have tickets when the stadium says it is sold out?</summary>
+          <p>We know some of our guests prefer to book at the last minute. So we always pre-book an allocation of tickets with Rajadamnern Stadium well before the event sells out. We hold these tickets specifically for last-minute bookings made in the days leading up to RWS events. That is why we can have tickets available when the stadium&#39;s own sales channels show none left.</p>
+        </details>
+        <details>
           <summary>Will our seats be together?</summary>
           <p>Yes. Book two or more tickets in one order and you will sit together.</p>
         </details>
         <details>
           <summary>How will I receive my ticket?</summary>
-          <p>By email, as a named e-ticket with a QR code, within 24 hours of booking. Check spam or junk if you cannot see it.</p>
+          <p><strong>RWS tickets are guaranteed.</strong> These are tickets we already hold from our pre-booked allocation, so there is nothing to worry about.</p>
+          <p>Your ticket arrives by email, as a named e-ticket with a QR code. Please allow 24 hours for delivery. Most guests receive it much sooner, but it will always be with you within 24 hours.</p>
+          <p>Please use the email address you want the ticket sent to when you make your booking. If you can, do not use a company email address, because security filters can sometimes stop the ticket getting through. Check spam or junk if you cannot see it.</p>
+          <p>There is no need to contact us on WhatsApp. Your ticket is guaranteed and will be with you within 24 hours.</p>
         </details>
         <details>
           <summary>Can I choose my exact seat or request a particular seating area?</summary>
@@ -593,9 +600,9 @@
         </details>
         <details>
           <summary>Which currencies and payment methods can I use?</summary>
-          <p>Third Class tickets are charged in GBP only. Stripe Checkout will show the payment methods available for your country and device. You are not limited to one way of paying.</p>
+          <p>Choose GBP, USD, EUR or AUD in the booking widget, and Stripe Checkout will show the payment methods available for your country, currency and device. You are not limited to one way of paying.</p>
           <p>Depending on your market that may include cards, Klarna, Revolut Pay, Apple Pay, bank payment, Alipay, WeChat Pay and other local methods. The exact options are shown before you pay.</p>
-          <p>MuayTix adds no booking fees and no currency-conversion fees to the ticket price.</p>
+          <p>MuayTix adds no booking fees and no currency-conversion fees to the ticket price. Paying in a currency you know also means you can see what you are spending without working out the baht yourself.</p>
         </details>
         <details>
           <summary>Do I need to print my ticket?</summary>
@@ -683,13 +690,18 @@
   "mainEntity": [
     {
       "@type": "Question",
+      "name": "Why does MuayTix still have tickets when the stadium says it is sold out?",
+      "acceptedAnswer": { "@type": "Answer", "text": "We know some of our guests prefer to book at the last minute. So we always pre-book an allocation of tickets with Rajadamnern Stadium well before the event sells out. We hold these tickets specifically for last-minute bookings made in the days leading up to RWS events. That is why we can have tickets available when the stadium's own sales channels show none left." }
+    },
+    {
+      "@type": "Question",
       "name": "Will our seats be together?",
       "acceptedAnswer": { "@type": "Answer", "text": "Yes. Book two or more tickets in one order and you will sit together." }
     },
     {
       "@type": "Question",
       "name": "How will I receive my ticket?",
-      "acceptedAnswer": { "@type": "Answer", "text": "By email, as a named e-ticket with a QR code, within 24 hours of booking. Check spam or junk if you cannot see it." }
+      "acceptedAnswer": { "@type": "Answer", "text": "RWS tickets are guaranteed. These are tickets we already hold from our pre-booked allocation, so there is nothing to worry about. Your ticket arrives by email, as a named e-ticket with a QR code. Please allow 24 hours for delivery. Most guests receive it much sooner, but it will always be with you within 24 hours. Please use the email address you want the ticket sent to when you make your booking. If you can, do not use a company email address, because security filters can sometimes stop the ticket getting through. Check spam or junk if you cannot see it. There is no need to contact us on WhatsApp. Your ticket is guaranteed and will be with you within 24 hours." }
     },
     {
       "@type": "Question",
@@ -699,7 +711,7 @@
     {
       "@type": "Question",
       "name": "Which currencies and payment methods can I use?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Third Class tickets are charged in GBP only. Stripe Checkout will show the payment methods available for your country and device. You are not limited to one way of paying. Depending on your market that may include cards, Klarna, Revolut Pay, Apple Pay, bank payment, Alipay, WeChat Pay and other local methods. The exact options are shown before you pay. MuayTix adds no booking fees and no currency-conversion fees to the ticket price." }
+      "acceptedAnswer": { "@type": "Answer", "text": "Choose GBP, USD, EUR or AUD in the booking widget, and Stripe Checkout will show the payment methods available for your country, currency and device. You are not limited to one way of paying. Depending on your market that may include cards, Klarna, Revolut Pay, Apple Pay, bank payment, Alipay, WeChat Pay and other local methods. The exact options are shown before you pay. MuayTix adds no booking fees and no currency-conversion fees to the ticket price." }
     },
     {
       "@type": "Question",
