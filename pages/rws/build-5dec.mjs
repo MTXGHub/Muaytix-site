@@ -36,7 +36,7 @@ sub('/rws/2026-10-03', '/rws/2026-12-05', 'schema URLs');
 sub('// 2026-10-03', '// 2026-12-05', 'comment in the script that names the night');
 
 /* ---- the hero card (first URL) ------------------------------------------- */
-const HERO_URL = 'https://static.tildacdn.com/tila6132-6665-4439-b335-646435386164/RWS_5_DEC.png';
+const HERO_URL = 'https://static.tildacdn.com/tila3261-3239-4033-b836-316132326132/rws-muay-thai-superf.jpg';
 const HERO_ALT = 'RWS Superfight poster: Kan Nakamura vs Samingdet for the Lightweight World Championship, Saturday 5 December 2026 at Rajadamnern Stadium, Bangkok.';
 sub(`<img src="https://static.tildacdn.com/tild3361-3533-4632-a361-393264633832/1000025073.webp"
                alt="A Muay Thai fighter performing the wai kru on one knee in the ring at Rajadamnern Stadium during a Rajadamnern World Series event, with a full crowd behind the RWS ropes."
@@ -140,6 +140,22 @@ applied.push('1x  styles for the two-column band; trust cards in one row of five
 /* "Usually much sooner" breaks Jason's rule of 8 November 2026: tickets arrive "within 24 hours", nothing else about timing. Words removed, none added. */
 sub('within 24 hours, usually much sooner, ready to scan at the gate.', 'within 24 hours, ready to scan at the gate.', 'delivery card: "usually much sooner" removed');
 sub('within 24 hours of booking and usually much sooner.', 'within 24 hours of booking.', 'ticket answer, visible and in the page data: "usually much sooner" removed');
+
+
+/* ---- Jason, 1 December 2026: the seat cards repeat the booking widget, so they go ------------- */
+const seat0 = s.indexOf('id="seating"');
+const seatStart = s.lastIndexOf('  <section', seat0);
+const seatEnd = s.indexOf('  </section>', seat0) + '  </section>\n'.length;
+if (seat0 === -1 || seatStart === -1) throw new Error('seating section not found');
+s = s.slice(0, seatStart) + s.slice(seatEnd);
+applied.push('1x  "Choose where you sit" seat cards (with their Book buttons) removed: the widget below shows the classes');
+
+sub('<p class="mtx-rws__lede">Choose your tickets for Saturday 5 December.</p>',
+    '<p class="mtx-rws__lede">Choose your tickets for Saturday 5 December.</p>\n      <p class="mtx-rws__fullnote"><strong>Fully booked:</strong> Ringside, Club Class and LEO Section.</p>',
+    'booking section: one line saying which classes are fully booked');
+sub('.mtx-rws__panel { margin-top: 30px;',
+    '.mtx-rws .mtx-rws__fullnote { margin-top: 18px; max-width: 68ch; padding: 13px 18px; border-left: 4px solid var(--rws-red); background: #1C1C1F; color: #fff; font-size: 17px; }\n.mtx-rws__panel { margin-top: 30px;',
+    'style for that line');
 
 writeFileSync(OUT, s);
 writeFileSync(PASTE, s);
