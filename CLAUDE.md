@@ -477,13 +477,15 @@ There is no `widget` edge function. The widget is pasted into Tilda.
 | `event_ticket_availability` | the view the widget reads, with the resolved `status` |
 | `checkout_reservations` | every checkout: status, quantity, attribution, guest details |
 
-**Currencies offered to guests (8 November 2026, Jason): USD, EUR, GBP and AUD only.** Yuan and baht are switched
-off for every night (`ticket_class_prices.active = false`; the figures stay in the table). Baht is still read
-by `create-checkout` for the Club Class offer's discount (v21), so do not delete the baht prices or revert that
-function without checking the offer. A single night can also withdraw a currency
-(`event_ticket_price_overrides.withdrawn`, migration 0052), and per-night prices use the same table. Third Class
-standing prices are GBP 25, EUR 30, USD 30, AUD 45. The "THB" figures elsewhere in this file are the stadium's
-prices, kept for margins, not something a guest can choose.
+**Currencies offered to guests (changed several times; current from 2 December 2026, Jason): GBP, USD, EUR and AUD
+on every night and class again** at the standing prices in `agent-tix/notes/standing-prices-2-dec-2026.md`
+(Ringside 57 GBP, Club 41, LEO 35, Third 25), except Sat 5 Dec and Sat 26 Dec, which he priced by hand and are kept
+as they were. CNY and THB stay switched off (`ticket_class_prices.active = false`; the figures stay in the table).
+Baht is still read by `create-checkout` for the Club Class offer's discount (v21), so do not delete the baht prices
+or revert that function without checking the offer. A single night can withdraw a currency
+(`event_ticket_price_overrides.withdrawn`, migration 0052) or show one the standing list has off
+(`extra_currency`, migration 0059), and per-night prices use the same table. The "THB" figures elsewhere in this
+file are the stadium's prices, kept for margins, not something a guest can choose.
 
 **Rybbit "purchase" event (built 8 October 2026; migration 0041 applied and
 `stripe-webhook-v2` v8 deployed 8 October 2026; seen working: by 8 October
