@@ -145,3 +145,7 @@ The watcher only reads the tracker (one request about every 3 minutes) and never
 ## The source is updated by hand (Jason, 29 November 2026)
 
 The stadium's status sheet that the watcher reads is **not automated: a person at the stadium updates it by hand**. So the watcher is only as current as that person, and a Stop Sale can reach us hours late or not at all. Example: Sat 12 Dec, a LEO booking slipped in on 28 Nov because no LEO Stop Sale had been entered. Jason's view: the watcher still cuts bookings for full sections, but it is not the real-time feed the business needs (see stadium-availability-feed.md). Never describe the watcher as live, and when a night matters, trust Jason's own check of Ticketmelon over the watcher.
+
+## The stadium's LEO "safety net" (Jason, 2 December 2026)
+
+The stadium can close LEO on its own, out of hours, after a rush or surge of online bookings. It seems to come down at about 250 tickets sold (capacity about 300). They then check that the amount sold is right, and if it is, they **reopen LEO** with more tickets. So a LEO closure on Ticketmelon can be temporary, and it never reached the stadium's hand-updated sheet (so never reached the watcher). Example: 26 Dec LEO was closed on Ticketmelon in the last week of November, then reopened, then showed Stop Sale on the sheet only at 22:51 Bangkok on 2 Dec. Jason's own check of Ticketmelon is the only way to catch it. Our closes made by hand stay closed when the stadium reopens, so we are never exposed, but we can miss sales (on 26 Dec he reckons about 50 LEO).

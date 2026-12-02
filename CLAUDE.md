@@ -909,6 +909,9 @@ the stadium, not copy. They can be used on any page.
   not automated; a person updates it. So a Stop Sale can reach us late or never (a LEO sale slipped in on 28 Nov for
   12 Dec because of it). Never call the watcher live or real time, and when a class matters, say what the watcher last
   saw and when, not that the stadium "has not stopped sale".
+- **The stadium's LEO safety net (Jason, 2 December 2026).** The stadium closes LEO by itself out of hours after a surge
+  (about 250 sold of roughly 300), checks the number, and often reopens it with more tickets. The hand-updated sheet and
+  the watcher never show this. Do not read a LEO closure on Ticketmelon as final, and never rely on the watcher for it.
 - **How MuayTix seats guests, and the headline planned around it. Said by Jason
   on 5 October 2026. A plan, not yet authorised for any page.**
   - **Seat selection by the guest has been tried and went badly.** Some guests
