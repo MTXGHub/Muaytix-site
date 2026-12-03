@@ -17,3 +17,9 @@ Source: the stadium's hand-updated sheet, so "first seen" is when the sheet show
 *working number, not stock. The stadium has not opened Third Class on the closed nights.
 
 Watch for: Club Class or Ringside stops 3+ weeks out on any other ordinary night, and Third Class opening on these nights.
+
+## Jason's reasoning (3 December 2026), for the record
+- If LEO sells out 2 or more weeks before an ordinary night, Third Class is the only class left and is very likely to sell out too. Early Club Class and Ringside stops on their own are a weaker signal.
+- Kiatpetch Sundays are the other pattern: Third Class has sold out on the Sunday morning for the last two Sundays, leaving a full day with nothing to sell. About 150 people came to the Kiatpetch page last Sunday, many looking for tickets. 10 Third Class bought for Sun 6 Dec, to be reviewed nearer the night. He would not buy 100, 70 or even 50 for Kiatpetch.
+- For the late-December nights (27, 28, 29 Dec) he expects Third Class to sell out about a week before the night.
+- Asked: a watcher alert when Club Class, Ringside or LEO stop 2+ weeks ahead on an ordinary night. NOT built yet: it changes the live watcher, and the rule needs his yes.
