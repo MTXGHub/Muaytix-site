@@ -68,3 +68,21 @@ Jason: "put the redirects on all bookings... redirect them into the Stadium webs
 - 30 Nov 2026 ~08:25 Bangkok: Mon 30 Nov (All Star) Third Class set to Booking closed and the night given divert_url https://rajadamnern.com/tickets/ (Jason: "redirect Third Class for today only into the stadium ticket page"). Ringside, Club and LEO were already Fully booked, so nothing on the night is buyable and guests see "Booking closed with us" with the stadium button. Undo: Third Class manual_status back to NULL (it was open, 50 working number, 0 sold) and divert_url / divert_note back to NULL for that night.
 
 - 4 Dec 2026 ~05:55 UK (12:55 Bangkok): Fri 4 Dec Knockout (7pm) closed for today and redirected (Jason: "close sale for today please and redirect to the stadium page"). Third Class set to Booking closed and the night given divert_url https://rajadamnern.com/tickets/. Ringside, Club and LEO were already Fully booked, 0 sold on all four. Read back through the availability view: all four classes closed. Undo: Third Class manual_status back to NULL (it was open, 50 working number, 0 sold) and divert_url back to NULL for that night. Not checked on the live site.
+
+## Third pause: stadium sheet stopped updating (Jason, 6 December 2026, about 18:05 Bangkok)
+
+Why: no Stop Sale had come through for about 78 hours in high season. The watcher itself was healthy (it ran every 3 minutes with no errors, the sheet stamp was current), but the stadium sheet's own change log had no new entry since 11:21 Bangkok on Thu 3 Dec (read by fetching the sheet and parsing it with the watcher's own parser). So the data feed from the sheet stopped, not our reading of it. Cause not known; the sheet is updated by hand (Jason, 29 Nov), so a guess is that nobody is updating it. Jason had reported the watcher problem to the stadium on 4 Dec. Pushover itself works (errors and bookings reach his phone); it was silent because no changes were logged.
+
+What was done (read back): every class that was buyable on a night from 6 Dec onwards, 62 classes, set to `booking_closed` (no stadium link, Jason did not ask for one). Read back for nights from 6 Dec: 0 available or limited; 352 Booking closed, 90 closed (Third Class not opened by the stadium), 22 Fully booked. Classes that were already Fully booked, Booking closed or not released were not touched. This includes stock Jason holds himself (for example RWS Sat 12 Dec Third Class, 40 physical tickets): he said every class. No timers were scheduled that could reopen anything.
+
+Undo list: the 62 rows are saved in `site_pause_backup` with `kind = 'class_6dec'` (their old `manual_status` is in that table; all were buyable before). To reopen chosen nights only, and only on Jason's word after the stadium's real position is known:
+
+```sql
+update public.event_ticket_classes etc set manual_status = b.manual_status
+  from public.site_pause_backup b
+ where b.kind = 'class_6dec' and b.event_ticket_class_id = etc.id
+   and etc.event_id in (...);  -- the nights he names
+```
+Read the four classes back for each night afterwards. A blind restore of all 62 would reopen classes the stadium may have stopped since 3 Dec.
+
+Not blocked: checkouts already started (31 minutes), and any hand-made Stripe link still open.
