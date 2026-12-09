@@ -19,11 +19,17 @@ const kept = src.split('\n').filter(l => {
 // header-block.test.mjs proves the tokens are identical to widget.js. A parser
 // is needed to do this safely; eslint ships one. Without it the copy is still
 // correct, only larger, and that same test will say so.
+// Looked for in eslint's own folder first, then in /opt/node-tools (where this environment keeps
+// it since eslint 10 stopped nesting it). Without it the build still works but is NOT shrunk:
+// the header comes out around 74 KB instead of 62 KB, which header-block.test.mjs refuses.
 function loadEspree() {
-  try {
-    const root = execSync('npm root -g', { encoding: 'utf8' }).trim();
-    return createRequire(path.join(root, 'eslint', 'index.js'))('espree');
-  } catch { return null; }
+  const roots = [];
+  try { roots.push(path.join(execSync('npm root -g', { encoding: 'utf8' }).trim(), 'eslint', 'index.js')); } catch { /* keep going */ }
+  roots.push('/opt/node-tools/node_modules/index.js');
+  for (const from of roots) {
+    try { return createRequire(from)('espree'); } catch { /* try the next place */ }
+  }
+  return null;
 }
 const WORDY = new Set(['Identifier', 'Keyword', 'Numeric', 'Boolean', 'Null', 'PrivateIdentifier']);
 function needSpace(p, pt, n, nt) {

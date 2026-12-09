@@ -188,6 +188,32 @@ build.mjs`; `verify.mjs` passes. Document A still holds "Unassigned seating" on
 the LEO card and "book your seats" in the meta description, both on the
 banned list in section 2; left as supplied, flagged to Jason.
 
+### RWS Saturday 12 December page (built 9 December 2026, NOT yet pasted)
+
+`pages/rws/`, built from the 5 December page by `node build-12dec.mjs`, read back and
+rendered by `node verify-12dec.mjs` (35 checks; all pass). Paste file
+`RWS-12-DEC-PASTE-INTO-TILDA.html`, Tilda settings text `TILDA-PAGE-SETTINGS-12-dec.txt`,
+address `/rws/2026-12-12`. Jason's six fixes: both Book buttons jump to `#choose-seats`
+(directly above the widget); no hand-typed "Fully booked" line; a text bouts block titled
+"Saturday 12 December bouts" (seven bouts, from the fight schedule he supplied); a live
+"Third Class from £30" line read from the same `availability` answer the widget uses
+(device-region currency like the widget's start, never baht, hidden if the answer fails);
+the Event schema no longer carries hand-typed prices or "InStock" (the offers are removed,
+the FAQ schema stays); "3rd Class" is now "Third Class". Three new pictures and their alt
+text are his, verbatim. **Not done, waiting on Jason:** the "best for" seating text (no
+copy supplied, and it must not be invented) and whether the H1 should carry the date.
+The FAQ still holds "unassigned" and "sold out" in his own wording, left as supplied.
+
+**Widget card order (9 December 2026), header built, NOT pasted.** `widget.js` now draws
+classes a guest can buy first, the rest underneath in their usual order (`bookableFirst`,
+driven by the same status as everything else; `tests/card-order.test.mjs`, 9 checks, fails
+on the old header and passes on the new). New header 62,037 bytes (limit 63,000); the
+previous header is saved as `agent-tix/widget/rollback/paste-into-tilda-header-8623b8e.html`.
+It reaches every page, so stage it on one hidden test page first, as always. **Pasting it
+also ships everything else in `widget.js` that was not in the last header Jason confirmed
+pasting (10 October)**: at least the one-currency sentence built 28 November. Which header
+is live now is not known from here.
+
 ### Fonts
 
 **Barlow** for body, **Barlow Condensed** for headings and buttons. No page loads
@@ -222,7 +248,11 @@ to work was 58,664) and **no pattern containing a double slash** (simple tools
 that tidy scripts can read it as a comment). Do not write a regular expression
 with `//` in it; use a string test instead. If the block must grow past the
 limit, shrink something else first. The builder already strips every comment and
-every unneeded space (it needs eslint's parser, which this environment has) and
+every unneeded space (it needs the `espree` parser; as of 9 December 2026 it lives
+in `/opt/node-tools/node_modules` and `build-served-copy.mjs` looks there as well as
+in eslint's folder. **Without it the build still runs but is not shrunk: the header
+comes out around 74 KB, not 62 KB, and the header test refuses it. If the header
+size jumps, check the parser first.**) and
 the test proves the result is the same program token for token; it was about
 61,000 bytes when this was written.
 
@@ -796,8 +826,10 @@ September is wrong in November.
   boxes in a screenshot are photos, not bugs. Say that when sending one.
 - **Google Fonts is blocked**, so renders do not show Barlow. Layout and spacing
   are accurate; letterforms are not.
-- Chromium is at `/opt/pw-browsers/chromium-1194/chrome-linux/chrome`. Playwright
-  is at `/opt/node22/lib/node_modules/playwright` and is CommonJS, so
+- Chromium is pre-installed and `chromium.launch()` needs no options. (The old
+  path with the version number, `/opt/pw-browsers/chromium-1194/...`, no longer
+  exists as of 9 December 2026; older scripts that name it need the option removed.)
+  Playwright is at `/opt/node22/lib/node_modules/playwright` and is CommonJS, so
   `import pw from '...'; const { chromium } = pw;`.
 - **The Supabase migration tool cancels any migration containing `drop`** (for
   example `drop trigger if exists`), as a destructive statement. It looks like

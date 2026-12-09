@@ -633,6 +633,11 @@ return want.indexOf(c.code.toLowerCase())!==-1
 if(kept.length>0)data.classes=kept;
 return data;
 }
+function bookableFirst(list){
+var on=[],off=[];
+list.forEach(function(c){(statusMeta(c.status,c.seatsLeft).live?on:off).push(c);});
+return on.concat(off);
+}
 function backToDates(){
 state.date=null;state.night=null;state.cls=null;state.qty=0;state.cur=null;state.offer=null;
 panel("");
@@ -685,7 +690,7 @@ state.cls=state.night.classes[0].code;
 if(!state.cls){
 return'<div class="mtx-tix-h"><h3><span class="mtx-num">3</span>Select your seat class</h3></div>'+
 '<div class="mtx-picker'+(state.night.classes.some(function(c){return statusMeta(c.status,c.seatsLeft).live&&goodPhotos(c).length>0;})?" mtx-picker--photos":"")+'">'+
-state.night.classes.map(pickButton).join("")+'</div>';
+bookableFirst(state.night.classes).map(pickButton).join("")+'</div>';
 }
 return'<div class="mtx-tix-h"><h3><span class="mtx-num">3</span>Your seats</h3></div>'+classDetail(chosen());
 }

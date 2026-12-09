@@ -1007,6 +1007,16 @@ function mount(root, opts) {
     return data;
   }
 
+  // Classes a guest can buy go first; the rest keep their place underneath. Within each group the
+  // usual order stands, and "can be bought" is the widget's own reading of the status, so it holds
+  // for any date and any class (Jason, 9 December 2026: a phone visitor met three Fully booked cards
+  // before the one thing they could buy).
+  function bookableFirst(list){
+    var on = [], off = [];
+    list.forEach(function(c){ (statusMeta(c.status, c.seatsLeft).live ? on : off).push(c); });
+    return on.concat(off);
+  }
+
   function backToDates(){
     state.date = null; state.night = null; state.cls = null; state.qty = 0; state.cur = null; state.offer = null;
     panel("");
@@ -1074,7 +1084,7 @@ function mount(root, opts) {
     if(!state.cls){
       return '<div class="mtx-tix-h"><h3><span class="mtx-num">3</span>Select your seat class</h3></div>' +
              '<div class="mtx-picker' + (state.night.classes.some(function(c){ return statusMeta(c.status, c.seatsLeft).live && goodPhotos(c).length > 0; }) ? " mtx-picker--photos" : "") + '">' +
-               state.night.classes.map(pickButton).join("") + '</div>';
+               bookableFirst(state.night.classes).map(pickButton).join("") + '</div>';
     }
     return '<div class="mtx-tix-h"><h3><span class="mtx-num">3</span>Your seats</h3></div>' + classDetail(chosen());
   }
