@@ -168,3 +168,5 @@ database is still LEO until Jason says it is moved.
 
 - 9 Dec 2026 ~23:00 Bangkok (16:00 UK): RWS Sat 26 Dec (81st Anniversary), Third Class: Jason bought more tickets: "we've currently got 20 third-class tickets in stock". Taken as 20 left to sell (his number excludes earlier sales). Before: total 10, 3 sold, 7 left. After: total 23, 3 sold, 0 held, 20 left to sell (read back). Ringside 0 of 20, Club Class 0 of 20 and LEO 2 of 20 are Fully booked; those 20s are working numbers, not stock.
 - 9 Dec 2026 ~23:05 Bangkok (16:05 UK), CORRECTION to the entry above: Jason said "20 was the headline. We've now got 17 left after three sold." His number is 17 left to sell, so total = 3 sold + 17 = 20 (I had set total 23 / 20 left). Corrected and read back: total 20, 3 sold, 17 left to sell.
+
+- 10 Dec 2026 ~10:30 UK: RWS Sat 12 Dec, Third Class: Jason: the stadium sold out on Tuesday 8 Dec, so there will be no more stock. **90 total is the final number for this night.** Read back at 10:22 UK: 90 total, 35 sold, 0 held, 55 left to sell, Available. No change made. It goes to Fully booked by itself when the 55 are sold. Do not suggest more tickets for this night.
