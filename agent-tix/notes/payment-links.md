@@ -79,3 +79,5 @@ VIP classes cannot use this until they exist in the database.
   - s4 `...-s4-0000uk-18dec` (Fri 18): 29, 35, 39, 56
   - s5 `...-s5-0000uk-19dec` (Sat 19): 30, 36, 41, 58
   Prices now (standing, no overrides): GBP 25, EUR 30, USD 33, AUD 50. His table's first row is GBP 25, EUR 30, USD 34, AUD 49: USD and AUD differ by 1 from standing; not applied, asked Jason. Statement dry-run tested (rolled back). Read back from cron.job: all five active. Undo before a step runs: `select cron.unschedule('<jobname>')`; after: delete the four override rows for that class (back to standing prices) or set the previous step's values.
+
+- 11 Dec 2026 ~20:10 UK: RWS Sat 26 Dec Third Class, Jason: premium on the last 12 tickets ("these will fly out over the next 24 hours"): GBP 40, EUR 48, USD 54, AUD 78 (his converted, rounded-up figures). Was 35 / 42 / 46 / 68. The four `event_ticket_price_overrides` rows for class 3444b42e-0541-4ca3-b05e-6f81962c7522 updated; read back through `event_ticket_prices`. Counts at the time: 20 total, 8 sold, 0 held, 12 left, Limited. No timer. Undo: set back to 3500 / 4200 / 4600 / 6800 (gbp / eur / usd / aud).
