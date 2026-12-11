@@ -71,3 +71,11 @@ VIP classes cannot use this until they exist in the database.
 - 11 Dec 2026 ~03:00 UK (10:00 Bangkok): RWS Sat 12 Dec Third Class, ladder step 3, set by hand (Jason: should have been given before midnight; "increase the prices while it's still quiet"): GBP 29, EUR 35, USD 39, AUD 56. Was 28 / 34 / 37 / 56 (AUD unchanged). The four `event_ticket_price_overrides` rows for class 3a278e1e-4e75-429b-a2c3-137f9452ca69 updated; read back through `event_ticket_prices`. No timer. Undo: set back to 2800 / 3400 / 3700 / 5600 (gbp / eur / usd / aud).
 
 - 11 Dec 2026 ~11:05 UK: RWS Sat 12 Dec Third Class, ladder step 4 timer (Jason: midnight tonight UK, rounded-up conversions of GBP 30 at rates EUR 1.1988, USD 1.3422, AUD 1.9251): GBP 30, EUR 36, USD 41, AUD 58. Now 29 / 35 / 39 / 56. Database job `price-rws-12dec-third-step4-0000uk-12dec` (cron `0 0 12 12 *` = 00:00 UK Sat 12 Dec, active, removes itself) updates the four `event_ticket_price_overrides` rows for class 3a278e1e-4e75-429b-a2c3-137f9452ca69. Undo before it runs: `select cron.unschedule('price-rws-12dec-third-step4-0000uk-12dec')`. Undo after: set back to 2900 / 3500 / 3900 / 5600 (gbp / eur / usd / aud).
+
+- 11 Dec 2026 ~11:20 UK: RWS Sat 19 Dec Third Class (class row f0fbeb2c-1e67-4011-9783-7e64a8b2477a), ladder for the week, Jason (table from his other chat, Xe rates EUR 1.1988, USD 1.3422, AUD 1.9251, rounded up). Five database timers, each adds/updates the four `event_ticket_price_overrides` rows (gbp, eur, usd, aud) and removes itself, all at 00:00 UK:
+  - s1 `price-rws-19dec-third-s1-0000uk-15dec` (Tue 15 Dec): GBP 26, EUR 32, USD 35, AUD 51
+  - s2 `...-s2-0000uk-16dec` (Wed 16): 27, 33, 37, 52
+  - s3 `...-s3-0000uk-17dec` (Thu 17): 28, 34, 38, 54
+  - s4 `...-s4-0000uk-18dec` (Fri 18): 29, 35, 39, 56
+  - s5 `...-s5-0000uk-19dec` (Sat 19): 30, 36, 41, 58
+  Prices now (standing, no overrides): GBP 25, EUR 30, USD 33, AUD 50. His table's first row is GBP 25, EUR 30, USD 34, AUD 49: USD and AUD differ by 1 from standing; not applied, asked Jason. Statement dry-run tested (rolled back). Read back from cron.job: all five active. Undo before a step runs: `select cron.unschedule('<jobname>')`; after: delete the four override rows for that class (back to standing prices) or set the previous step's values.
