@@ -62,3 +62,5 @@ Jason opened the 9 Jan page and saw Club Class at USD 55 (the ordinary Club pric
 
 ## APPLIED to RWS Sat 2 Jan 2027 as well (Jason, 20 December 2026: "Yes, fix 2 Jan")
 GBP only (EUR, USD, AUD withdrawn on all four classes), Ringside 81, Club Class 58, LEO 42, Third Class 28. Read back through `event_ticket_prices`: GBP only on all four. Third Class is the only class open on that night (50 default, 0 sold). Undo as for 9 Jan. **Applied so far: Sat 2 Jan and Sat 9 Jan only.** Other RWS Saturdays are not open yet; apply the same when they are opened (ask Jason).
+
+**Also applied to RWS Sat 16 Jan 2027** (20 Dec 2026, when it was opened): GBP only, Ringside 81, Club 58, LEO 42, Third 28. RWS nights carrying the RWS prices so far: Sat 2, 9 and 16 Jan 2027.
