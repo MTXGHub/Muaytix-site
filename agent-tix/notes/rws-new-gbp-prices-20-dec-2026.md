@@ -55,3 +55,7 @@ To confirm with Jason before applying:
 - **Third Class Sunday to Friday is 25** (confirmed, not 20).
 - **Couple suite:** leave the figures as stored (210 Saturday, 206 Sunday to Friday). Not on sale for now, so nothing to apply.
 - Still stored only, not applied. Start date not given.
+
+## APPLIED to RWS Sat 9 Jan 2027 only (Jason, 20 December 2026, after he saw USD 55 Club Class on that night)
+Jason opened the 9 Jan page and saw Club Class at USD 55 (the ordinary Club price). The stored RWS Saturday prices had not been applied because no start date was given. Applied to **Sat 9 Jan 2027 only**: GBP only (EUR, USD, AUD withdrawn on all four classes), Ringside 81, Club Class 58, LEO 42, Third Class 28. Read back through `event_ticket_prices`: GBP only on all four. Undo: set `withdrawn = false` on the EUR, USD and AUD override rows and put the GBP override back to the standing figure (or delete it).
+**Not applied to any other night.** Open question to Jason: RWS Sat 2 Jan is open (Third Class, 50 default) on the ordinary multi-currency Third Class price of GBP 25; other RWS Saturdays are not open yet. Awaiting his word on which nights and from when.
