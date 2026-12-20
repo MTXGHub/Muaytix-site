@@ -43,3 +43,10 @@ To confirm with Jason before applying:
 - Couple suite is 206 here and 210 on the RWS Saturday list (205.96 on both). Check that is intended.
 - Presidential box and Panoramic balcony prices differ between the two lists (RWS Saturday: presidential 105, Panoramic 230; Sunday to Friday: presidential 81, Panoramic 205 or 105).
 - Not given: the date these start from.
+
+## Corrections from Jason, 20 December 2026 (still NOT applied)
+- **Panoramic balcony, Sunday to Friday: 105** (the "205" was a typo).
+- **Third Class, Sunday to Friday: 25** (he first said "put it in at 20", then "let's set it at £25"; taken as the final word, so the standing 25 stays). Reason he gave: extra commission on Third Class next year. If he meant 20, say so.
+- Still open: the date these start from, and the couple suite 206 versus 210 and presidential/Panoramic differences noted above.
+
+**Sunday to Friday, as now agreed (GBP):** Third Class 25, LEO 35, Club Class 42, Ringside 58, Presidential box seat 81, Couple suite 206, Panoramic balcony 105.
