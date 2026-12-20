@@ -50,3 +50,8 @@ To confirm with Jason before applying:
 - Still open: the date these start from, and the couple suite 206 versus 210 and presidential/Panoramic differences noted above.
 
 **Sunday to Friday, as now agreed (GBP):** Third Class 25, LEO 35, Club Class 42, Ringside 58, Presidential box seat 81, Couple suite 206, Panoramic balcony 105.
+
+## Confirmed by Jason, 20 December 2026
+- **Third Class Sunday to Friday is 25** (confirmed, not 20).
+- **Couple suite:** leave the figures as stored (210 Saturday, 206 Sunday to Friday). Not on sale for now, so nothing to apply.
+- Still stored only, not applied. Start date not given.
