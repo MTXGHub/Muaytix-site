@@ -600,7 +600,13 @@ precaution (2 left to sell on Tue 27 Oct) and waits for the stadium's Stop Sale.
 this as permission to leave a big Ringside number open.
 
 Third Class is opened by the stadium, usually only once the other classes are
-full or close to it.
+full or close to it. **From January 2027 the stadium is opening it in advance on
+Fridays, Saturdays and Sundays** (Muse's count, 20 December 2026; Monday to Thursday
+show nothing). Jason (20 December 2026): "the default will be Friday, Saturday and
+Sunday... there was some chat around opening it 7 days a week, but this is a good
+start." So open Third Class on Fri, Sat, Sun where Muse shows it, keep Monday to
+Thursday closed unless he says otherwise, and open it for February and March only
+when he confirms the stadium has.
 
 **Third Class on ordinary nights is bought as we go, not pre-bought** (Jason, 6
 October 2026). The stadium opens a section of about 2,100 seats at around 2 to 3
