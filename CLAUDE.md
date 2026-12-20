@@ -507,10 +507,14 @@ There is no `widget` edge function. The widget is pasted into Tilda.
 | `event_ticket_availability` | the view the widget reads, with the resolved `status` |
 | `checkout_reservations` | every checkout: status, quantity, attribution, guest details |
 
-**Currencies offered to guests (changed several times; current from 2 December 2026, Jason): GBP, USD, EUR and AUD
-on every night and class again** at the standing prices in `agent-tix/notes/standing-prices-2-dec-2026.md`
-(Ringside 57 GBP, Club 41, LEO 35, Third 25), except Sat 5 Dec and Sat 26 Dec, which he priced by hand and are kept
-as they were. CNY and THB stay switched off (`ticket_class_prices.active = false`; the figures stay in the table).
+**Currencies offered to guests (changed several times; current from 20 December 2026, Jason): GBP ONLY, on every
+night and class, "nothing else, no dollars, euros or Aussie dollars anywhere".** USD, EUR and AUD, like CNY and THB, are
+switched off on the standing list (`ticket_class_prices.active = false`; the figures stay in the table, so it can be
+reversed). Guest prices in GBP: ordinary nights (Sunday to Friday) Ringside 58, Club Class 42, LEO 35, Third Class 25
+(Jason's list of 20 Dec; nights 20 to 31 Dec are still on the older 57 / 41); RWS Saturdays Ringside 81, Club 58, LEO 42,
+Third 28 (applied to every RWS Saturday 2 Jan to 27 Mar 2027); RWS Sat 26 Dec was priced by hand (85 / 56 / 50 / 40).
+Full list and the stored-only items (presidential box, couple suite, Panoramic balcony): `agent-tix/notes/rws-new-gbp-prices-20-dec-2026.md`.
+The earlier standing list (GBP, USD, EUR, AUD, `agent-tix/notes/standing-prices-2-dec-2026.md`) is history.
 Baht is still read by `create-checkout` for the Club Class offer's discount (v21), so do not delete the baht prices
 or revert that function without checking the offer. A single night can withdraw a currency
 (`event_ticket_price_overrides.withdrawn`, migration 0052) or show one the standing list has off
