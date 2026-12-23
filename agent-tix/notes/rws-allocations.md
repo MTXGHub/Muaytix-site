@@ -202,3 +202,6 @@ Jason: 2 Third Class tickets were bought back from the customer who upgraded to 
 
 ## 23 Dec 2026 (UK afternoon): RWS Sat 2 Jan 2027, Third Class = 10 (real count)
 Jason: 10 Third Class tickets physically bought for this night. Total 50 -> 10, sold 0, left to sell 10. This replaces the placeholder 50 for Third Class; Ringside, Club Class and LEO on this night are still the 25 / 25 / 25 working numbers, not counted stock. Read back from the database. Not checked on the live site.
+
+## 23 Dec 2026 (UK afternoon): RWS Sat 2 Jan 2027, Ringside / Club Class / LEO closed
+Jason: Ringside, Club Class and LEO on this night are Fully booked (he holds none of them yet). Set manual_status = fully_booked on all three; the 25 / 25 / 25 working numbers are left in the database but cannot be sold while closed. Third Class stays open at 10 left to sell (real count). Read back from event_ticket_availability. Not checked on the live site.
