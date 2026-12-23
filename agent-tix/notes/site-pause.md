@@ -196,3 +196,6 @@ Jason: "divert all tickets into the stadium... for now... divert everything apar
 
 ## 23 Dec 2026, 16:00 Bangkok (09:00 UK): Third Class closed for tonight
 Jason asked for Third Class on tonight's New Power night (new_power_2026_12_23) to be closed as Fully booked. manual_status set to fully_booked on Third Class (0 sold, 50 total). Read back from event_ticket_availability: all four classes for tonight now fully_booked (Ringside 2 sold, Club Class 0, LEO 3, Third Class 0). Not checked on the live site.
+
+## 23 Dec 2026 (UK afternoon): Club Class Thu 31 Dec (Petchyindee) set to 6 left to sell
+Jason: 5 Club Class tickets bought for the sales just made, plus another 6 pre-booked; "6 tickets available". Before: total 25, sold 7, left 18. After: total 13, sold 7, left 6, no manual status (open). Read back from the database. The earlier timer `checkin-club-31dec-1200uk-24dec` (a Pushover check-in, not a closure) is unchanged. Not checked on the live site. He said "Sunday": 31 Dec 2026 is a Thursday.
