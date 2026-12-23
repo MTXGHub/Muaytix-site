@@ -199,3 +199,6 @@ Jason asked for Third Class on tonight's New Power night (new_power_2026_12_23) 
 
 ## 23 Dec 2026 (UK afternoon): Club Class Thu 31 Dec (Petchyindee) set to 6 left to sell
 Jason: 5 Club Class tickets bought for the sales just made, plus another 6 pre-booked; "6 tickets available". Before: total 25, sold 7, left 18. After: total 13, sold 7, left 6, no manual status (open). Read back from the database. The earlier timer `checkin-club-31dec-1200uk-24dec` (a Pushover check-in, not a closure) is unchanged. Not checked on the live site. He said "Sunday": 31 Dec 2026 is a Thursday.
+
+## 23 Dec 2026 (UK afternoon): Sun 27 Dec Kiatpetch, Club Class 2 on sale
+Jason: put 2 Club Class on sale; Ringside and LEO stay Fully booked; Third Class available. Club Class was total 25, sold 2, closed (fully_booked). Now total 4, sold 2, left 2, manual status cleared (reads limited in the database; the widget shows the exact number below 5). Ringside fully booked (4 sold), LEO fully booked (0 sold), Third Class available (50 total, 0 sold, ordinary working number). Read back from event_ticket_availability. Not checked on the live site.
