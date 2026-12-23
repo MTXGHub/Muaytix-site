@@ -40,6 +40,7 @@ Rajadamnern Stadium tickets in Bangkok.
 - **Do not tell him to rest or leave work for today (his instruction, 19 October
   2026).** For a solo business that default costs money. Say what is outstanding
   and do it, or say what is blocking.
+- **Read the current state before every change, and say so if it is already done (his instruction, 23 December 2026).** On 23 December I closed Ringside, Club Class and LEO on RWS Sat 2 Jan without reading them first; they were already closed, so the work was repeated and credits and time were wasted. Before any status, quantity or price change: read what the database holds now, say in one line if it already matches what he asked, and write only if it does not. Read back after the write as well.
 - **Stay on what he asked.** When he is irritated and asks about one thing, answer
   that thing. Do not open a second topic (he told me so on 19 October 2026).
 - **RWS ticket numbers are facts, never defaults. Written here three times on
