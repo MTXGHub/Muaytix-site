@@ -202,3 +202,6 @@ Jason: 5 Club Class tickets bought for the sales just made, plus another 6 pre-b
 
 ## 23 Dec 2026 (UK afternoon): Sun 27 Dec Kiatpetch, Club Class 2 on sale
 Jason: put 2 Club Class on sale; Ringside and LEO stay Fully booked; Third Class available. Club Class was total 25, sold 2, closed (fully_booked). Now total 4, sold 2, left 2, manual status cleared (reads limited in the database; the widget shows the exact number below 5). Ringside fully booked (4 sold), LEO fully booked (0 sold), Third Class available (50 total, 0 sold, ordinary working number). Read back from event_ticket_availability. Not checked on the live site.
+
+## 23 Dec 2026 (UK afternoon): Sun 27 Dec Kiatpetch, Club Class priced GBP 50
+Jason: the 2 Club Class tickets left are priced at GBP 50 each, that event and that class only. Standing price was GBP 41. Added a per-night price (event_ticket_price_overrides, gbp 5000). Read back from event_ticket_prices: Club Class GBP 50 (override); LEO 35, Ringside 57, Third Class 25 unchanged. GBP only, as everywhere. Not checked on the live site. To undo: delete that one override row and Club Class returns to GBP 41.
