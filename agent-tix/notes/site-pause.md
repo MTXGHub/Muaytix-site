@@ -205,3 +205,6 @@ Jason: put 2 Club Class on sale; Ringside and LEO stay Fully booked; Third Class
 
 ## 23 Dec 2026 (UK afternoon): Sun 27 Dec Kiatpetch, Club Class priced GBP 50
 Jason: the 2 Club Class tickets left are priced at GBP 50 each, that event and that class only. Standing price was GBP 41. Added a per-night price (event_ticket_price_overrides, gbp 5000). Read back from event_ticket_prices: Club Class GBP 50 (override); LEO 35, Ringside 57, Third Class 25 unchanged. GBP only, as everywhere. Not checked on the live site. To undo: delete that one override row and Club Class returns to GBP 41.
+
+## 23 Dec 2026 (UK afternoon): Thu 31 Dec Petchyindee, Club Class priced GBP 45
+Jason: Club Class on 31 Dec at GBP 45 each. Standing price was GBP 41. Added a per-night price (event_ticket_price_overrides, gbp 4500). Read back from event_ticket_prices: Club Class GBP 45 (override), 6 left to sell; LEO 35, Ringside 57, Third Class 25 unchanged. GBP only. Not checked on the live site. To undo: delete that one override row and Club Class returns to GBP 41.
