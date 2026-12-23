@@ -199,3 +199,6 @@ database is still LEO until Jason says it is moved.
 
 ## 23 Dec 2026 (UK afternoon): RWS Sat 26 Dec Third Class, +2 bought back
 Jason: 2 Third Class tickets were bought back from the customer who upgraded to LEO. They were not in the stock number, so they are added. Third Class total 80 -> 82. Read back: total 82, sold 67, held 0, left to sell 15, status open (no manual status). His number: 15 left to sell. This replaces my earlier note that those 2 tickets were not our stock: they are ours now, because we bought them back.
+
+## 23 Dec 2026 (UK afternoon): RWS Sat 2 Jan 2027, Third Class = 10 (real count)
+Jason: 10 Third Class tickets physically bought for this night. Total 50 -> 10, sold 0, left to sell 10. This replaces the placeholder 50 for Third Class; Ringside, Club Class and LEO on this night are still the 25 / 25 / 25 working numbers, not counted stock. Read back from the database. Not checked on the live site.

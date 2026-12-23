@@ -208,3 +208,6 @@ Jason: the 2 Club Class tickets left are priced at GBP 50 each, that event and t
 
 ## 23 Dec 2026 (UK afternoon): Thu 31 Dec Petchyindee, Club Class priced GBP 45
 Jason: Club Class on 31 Dec at GBP 45 each. Standing price was GBP 41. Added a per-night price (event_ticket_price_overrides, gbp 4500). Read back from event_ticket_prices: Club Class GBP 45 (override), 6 left to sell; LEO 35, Ringside 57, Third Class 25 unchanged. GBP only. Not checked on the live site. To undo: delete that one override row and Club Class returns to GBP 41.
+
+## 23 Dec 2026 (UK afternoon): Third Class counts set to 10
+Jason bought 10 Third Class tickets each for Mon 28 Dec (All Star Elite Fighter by Buakaw) and RWS Sat 2 Jan 2027. Both were on the 50 working number with 0 sold; both now total 10, sold 0, left 10, open (no manual status). Read back from the database. Not checked on the live site.
