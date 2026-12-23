@@ -205,3 +205,6 @@ Jason: 10 Third Class tickets physically bought for this night. Total 50 -> 10, 
 
 ## 23 Dec 2026 (UK afternoon): RWS Sat 2 Jan 2027, Ringside / Club Class / LEO closed
 Jason: Ringside, Club Class and LEO on this night are Fully booked (he holds none of them yet). Set manual_status = fully_booked on all three; the 25 / 25 / 25 working numbers are left in the database but cannot be sold while closed. Third Class stays open at 10 left to sell (real count). Read back from event_ticket_availability. Not checked on the live site.
+
+## 23 Dec 2026, 22:15 UK: RWS Sat 26 Dec Third Class paused, 10 held back until 12:00 UK 24 Dec
+Jason: 10 Third Class left; pause the sale and put the 10 back on sale at midday tomorrow. Read first: total 82, sold 72, left 10, open. Set manual_status = fully_booked (numbers untouched: 82 / 72 / 10). Database timer `reopen-third-rws-26dec-1200uk-24dec` (jobid 92, cron `0 12 24 12 *` = 12:00 UK Thu 24 Dec, active, removes itself) clears manual_status so the 10 go on sale. Read back from cron.job and the availability view: Third Class Fully booked, other classes unchanged (Ringside 2/2, LEO 12/12, Club Class closed). Chat read-back set for 12:05 UK. Not checked on the live site. Undo before it runs: `select cron.unschedule('reopen-third-rws-26dec-1200uk-24dec')`, and clear manual_status by hand to reopen.
