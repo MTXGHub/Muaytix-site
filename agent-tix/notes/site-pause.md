@@ -214,3 +214,6 @@ Jason bought 10 Third Class tickets each for Mon 28 Dec (All Star Elite Fighter 
 
 ## 24 Dec 2026, 00:11 UK read-back: Thu 31 Dec Petchyindee Ringside closed by timer
 Timer `close-ringside-petchyindee-31dec-0000uk-24dec` ran at 00:00 UK and is gone from cron.job (the only 31 Dec jobs left are the 12:00 UK Club Class check-in, jobid 91, and the 12:00 UK reopen of RWS 26 Dec Third Class, jobid 92). Ringside read back: Fully booked, total 1, sold 0, left 1 (closed by the timer). So the 1 Ringside ticket did not sell. Club Class 13 total, 7 sold, 6 left (limited in the database, shows the number); LEO 25 / 0 sold, open; Third Class closed. Not checked on the live site.
+
+## 24 Dec 2026, ~00:15 UK: Thu 31 Dec Petchyindee, Club Class closed Fully booked (Jason)
+Jason expected a closing timer; the one that exists (`checkin-club-31dec-1200uk-24dec`, jobid 91) only sends a Pushover alert at 12:00 UK. He said close it now. Read first: open, 13 total, 7 sold, 6 left, GBP 45. Set manual_status = fully_booked; numbers and the GBP 45 price untouched (6 stay in the database, so reopening is a one-line change). Read back: Club Class Fully booked, Ringside Fully booked, LEO available (25, 0 sold), Third Class closed. The 12:00 UK alert is left in place (harmless). Not checked on the live site. To reopen: manual_status back to NULL.
