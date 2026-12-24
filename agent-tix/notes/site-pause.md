@@ -226,3 +226,6 @@ Jason asked for Third Class to be closed as Fully booked for today. Read first: 
 
 ## 24 Dec 2026, 06:07 UK read-back: Thu 31 Dec Petchyindee Club Class and LEO closed by timers
 Both 06:00 UK timers ran (jobid 93 Club Class, 94 LEO) and are gone from cron.job. Read back: Club Class Fully booked (13 total, 7 sold, 6 left, so none sold while it was open), LEO Fully booked (25 total, 0 sold), Ringside Fully booked (1 total, 0 sold), Third Class closed. Not checked on the live site.
+
+## 24 Dec 2026, ~06:10 UK: Third Class opened for Thu 31 Dec Petchyindee (Jason)
+Read first: not_released, 50 total (standard working number, not counted stock), 0 sold, showing closed with the closed-class explanation. Set release_status = released, manual_status NULL. Read back: Third Class Available, 50 total, 0 sold, GBP 25. Club Class, LEO and Ringside there stay Fully booked. Not checked on the live site. Undo: release_status back to not_released.
