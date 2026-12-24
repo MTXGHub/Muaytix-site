@@ -211,3 +211,6 @@ Jason: Club Class on 31 Dec at GBP 45 each. Standing price was GBP 41. Added a p
 
 ## 23 Dec 2026 (UK afternoon): Third Class counts set to 10
 Jason bought 10 Third Class tickets each for Mon 28 Dec (All Star Elite Fighter by Buakaw) and RWS Sat 2 Jan 2027. Both were on the 50 working number with 0 sold; both now total 10, sold 0, left 10, open (no manual status). Read back from the database. Not checked on the live site.
+
+## 24 Dec 2026, 00:11 UK read-back: Thu 31 Dec Petchyindee Ringside closed by timer
+Timer `close-ringside-petchyindee-31dec-0000uk-24dec` ran at 00:00 UK and is gone from cron.job (the only 31 Dec jobs left are the 12:00 UK Club Class check-in, jobid 91, and the 12:00 UK reopen of RWS 26 Dec Third Class, jobid 92). Ringside read back: Fully booked, total 1, sold 0, left 1 (closed by the timer). So the 1 Ringside ticket did not sell. Club Class 13 total, 7 sold, 6 left (limited in the database, shows the number); LEO 25 / 0 sold, open; Third Class closed. Not checked on the live site.
