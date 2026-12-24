@@ -223,3 +223,6 @@ Jason: leave it open another 6 hours, close Club Class and put a timer on LEO to
 
 ## 24 Dec 2026, 12:30 Bangkok (05:30 UK): Third Class closed for tonight (Petchyindee Thu 24 Dec)
 Jason asked for Third Class to be closed as Fully booked for today. Read first: open, 50 total, 1 sold. Set manual_status = fully_booked. Read back from event_ticket_availability: all four classes tonight are Fully booked (Ringside 0 sold, Club Class 0, LEO 6, Third Class 1). Not checked on the live site.
+
+## 24 Dec 2026, 06:07 UK read-back: Thu 31 Dec Petchyindee Club Class and LEO closed by timers
+Both 06:00 UK timers ran (jobid 93 Club Class, 94 LEO) and are gone from cron.job. Read back: Club Class Fully booked (13 total, 7 sold, 6 left, so none sold while it was open), LEO Fully booked (25 total, 0 sold), Ringside Fully booked (1 total, 0 sold), Third Class closed. Not checked on the live site.
