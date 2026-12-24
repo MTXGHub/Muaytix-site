@@ -235,3 +235,6 @@ Baseline 23 Dec ~06:00 UK: ours 25 on sale, 2 sold, 23 left; the stadium had 77 
 
 ## 24 Dec 2026, afternoon UK: Sun 3 Jan 2027 Kiatpetch, Club Class closed Fully booked (Jason)
 Read first: Club Class open, 25 total, 2 sold. Set manual_status = fully_booked, numbers untouched. His message began "close third class" and then asked for Club Class; only Club Class was changed, Third Class left open (50, 0 sold) and flagged to him. Read back: Club Class Fully booked, LEO available (25, 0 sold), Ringside Booking closed, Third Class available. Not checked on the live site. To reopen: manual_status NULL.
+
+## 24 Dec 2026, afternoon UK: Sun 3 Jan 2027 Kiatpetch, LEO closed; Third Class already open
+Jason: close LEO as Fully booked, open Third Class. Read first: Third Class already released and Available (50 total, 0 sold, working number), so no write; LEO open (25, 0 sold), set manual_status = fully_booked. Read back: Club Class Fully booked (2 sold), LEO Fully booked, Ringside Booking closed, Third Class Available. Not checked on the live site.
