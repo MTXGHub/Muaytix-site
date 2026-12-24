@@ -232,3 +232,6 @@ Read first: not_released, 50 total (standard working number, not counted stock),
 
 ## 24 Dec 2026, noon check-in read (read at 14:41 UK): Thu 31 Dec Petchyindee Club Class
 Baseline 23 Dec ~06:00 UK: ours 25 on sale, 2 sold, 23 left; the stadium had 77 left. Now: Club Class 13 total, **7 sold**, 6 left, Fully booked (closed by timer 06:00 UK 24 Dec). So 5 sold since the baseline (the 5 Jason mentioned). The stadium's current number was not asked for or read. Third Class there is open (50, 0 sold). Not checked on the live site.
+
+## 24 Dec 2026, afternoon UK: Sun 3 Jan 2027 Kiatpetch, Club Class closed Fully booked (Jason)
+Read first: Club Class open, 25 total, 2 sold. Set manual_status = fully_booked, numbers untouched. His message began "close third class" and then asked for Club Class; only Club Class was changed, Third Class left open (50, 0 sold) and flagged to him. Read back: Club Class Fully booked, LEO available (25, 0 sold), Ringside Booking closed, Third Class available. Not checked on the live site. To reopen: manual_status NULL.
