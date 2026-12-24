@@ -229,3 +229,6 @@ Both 06:00 UK timers ran (jobid 93 Club Class, 94 LEO) and are gone from cron.jo
 
 ## 24 Dec 2026, ~06:10 UK: Third Class opened for Thu 31 Dec Petchyindee (Jason)
 Read first: not_released, 50 total (standard working number, not counted stock), 0 sold, showing closed with the closed-class explanation. Set release_status = released, manual_status NULL. Read back: Third Class Available, 50 total, 0 sold, GBP 25. Club Class, LEO and Ringside there stay Fully booked. Not checked on the live site. Undo: release_status back to not_released.
+
+## 24 Dec 2026, noon check-in read (read at 14:41 UK): Thu 31 Dec Petchyindee Club Class
+Baseline 23 Dec ~06:00 UK: ours 25 on sale, 2 sold, 23 left; the stadium had 77 left. Now: Club Class 13 total, **7 sold**, 6 left, Fully booked (closed by timer 06:00 UK 24 Dec). So 5 sold since the baseline (the 5 Jason mentioned). The stadium's current number was not asked for or read. Third Class there is open (50, 0 sold). Not checked on the live site.
