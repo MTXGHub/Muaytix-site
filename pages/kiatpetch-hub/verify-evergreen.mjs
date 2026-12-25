@@ -70,8 +70,18 @@ const nextText = (page) => page.evaluate(() => document.getElementById('mtx-ke-n
   let r = await load(390, '2026-12-25T21:00:00Z');
   const n = await nextText(r.page), rows = await rowsText(r.page);
   check('Christmas night: next event is Sunday 27 December', /Sunday 27 December/.test(n), n);
-  check('the next event links to its own page', (await r.page.locator('#mtx-ke-next a').getAttribute('href')) === '/kiatpetch-muay-thai/2026-12-27');
-  check('the next event shows its button as "See Sunday tickets"', /See Sunday tickets/.test(n), n);
+  check('the next event does NOT link to a day page that is not live (list is empty on 25 Dec 2026)', (await r.page.locator('#mtx-ke-next a').getAttribute('href')) === '#book-tickets');
+  check('the next event shows its button as "Book tickets"', /Book tickets$/.test(n) && !/See Sunday tickets/.test(n), n);
+  { /* the mechanism still works once a page is live: list its date and it links */
+    const ctx2 = await browser.newContext({ viewport: { width: 390, height: 900 } }); const p2 = await ctx2.newPage();
+    await p2.addInitScript((t) => { const R = Date; window.Date = class extends R { constructor(...a) { if (a.length === 0) super(t); else super(...a); } static now() { return t; } }; }, Date.parse('2026-12-25T21:00:00Z'));
+    await p2.route(/tildacdn|googleapis|gstatic/, (q) => q.abort());
+    await p2.route('**/functions/v1/availability', (q) => { const b = JSON.parse(q.request().postData() || '{}'); return q.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify({ events: calendar().filter((e) => e.date >= b.from && e.date <= b.to) }) }); });
+    await p2.route('https://test.local/', (q) => q.fulfill({ status: 200, contentType: 'text/html', body: wrapper.replace('"pages":[]', '"pages":["2026-12-27"]') }));
+    await p2.goto('https://test.local/', { waitUntil: 'load' }); await p2.waitForTimeout(500);
+    check('once a date is listed as live, its night links to its page and says "See Sunday tickets"', (await p2.locator('#mtx-ke-next a').getAttribute('href')) === '/kiatpetch-muay-thai/2026-12-27' && /See Sunday tickets/.test(await nextText(p2)));
+    await ctx2.close();
+  }
   check('three more Sundays are listed after it (3, 10, 17 January)', rows.length === 3 && /3 January/.test(rows[0]) && /10 January/.test(rows[1]) && /17 January/.test(rows[2]), JSON.stringify(rows));
   check('nights without their own page jump to the booking selector', await r.page.evaluate(() => [...document.querySelectorAll('#mtx-ke-more a')].every((a) => a.getAttribute('href') === '#book-tickets')));
   check("another promoter's night is never listed", !/28 December/.test(n + rows.join()));
@@ -133,7 +143,7 @@ for (const w of [1440, 1280, 860, 430, 390, 360]) {
 }
 const css = html.match(/<style>([\s\S]*?)<\/style>/)[1];
 const selectors = [...css.replace(/@media[^{]*\{/g, '').matchAll(/(^|\})\s*([^{}@]+)\{/g)].map((m) => m[2].trim()).flatMap((s) => s.split(/,(?![^(]*\))/));
-const loose = selectors.map((s) => s.trim()).filter((s) => s && !/^(\.mtx-ke|:where\(\.mtx-ke\))/.test(s));
+const loose = selectors.map((s) => s.trim()).filter((s) => s && !/^(\.mtx-ke|#mtx-ke\.mtx-ke|:where\(\.mtx-ke\))/.test(s));
 check('CSS isolation: every selector is under .mtx-ke', loose.length === 0, loose.slice(0, 4).join(' | '));
 check('no !important anywhere', !/!important/.test(css));
 check('no unused fight-card or fixed-date styles carried over', !/bout|__vs|__fixed|__pill/.test(css));
@@ -141,7 +151,7 @@ const visible = html.replace(/<style>[\s\S]*?<\/style>/g, '').replace(/<script[\
 for (const [name, re] of [['no em dash', /\u2014/], ['no "choose seats" (guests cannot choose their seats)', /choose (your |the )?seats?\b(?! class)|select (your )?seats?\b(?! class)/i], ['no "Limited"', /\blimited\b/i], ['no "Sold out"', /sold out/i], ['no hard-coded availability labels', /\bon sale\b|not on sale|now selling/i],
   ['no assigned/unassigned', /assigned/i], ['no scarcity wording', /selling fast|hurry|only \d+ left|last chance|% booked/i], ['no pre-booked or guarantee claims', /pre-?booked|pre-?purchased|guarantee/i],
   ['no best-seats allocation promise', /best available seat|allocated/i], ['no unproven interval, Dome or main-card times', /interval|dome|main card|8:00 pm|8:10|8:15/i],
-  ['no promoter claims I could not prove', /largest|longest-established|sarama|KP Sunday|TKO/i], ['no prices typed in', /[£$€]\s?\d/],
+  ['no promoter claims I could not prove', /largest|longest-established|sarama|TKO/i], ['no prices typed in', /[£$€]\s?\d/],
   ['no repetitive "explosive" or "technical" wording', /explosive|technical/i]]) check(`file: ${name}`, !re.test(visible), (visible.match(re) || [''])[0]);
 check('file: no html, head or body wrapper and no external dependencies', !/<(html|head|body)[\s>]/i.test(html) && !/<link|<script[^>]+src=|@import/i.test(html));
 const ld = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);

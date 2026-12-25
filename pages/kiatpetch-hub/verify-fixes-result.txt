@@ -1,0 +1,57 @@
+PASS  [1440] 1  no link anywhere to /kiatpetch-muay-thai/2026-12-27 (the 404)
+PASS  [1440] 1  no "See Sunday tickets" button
+PASS  [1440] 1  all four date buttons say "Book tickets" and carry their own date
+PASS  [1440]    no script errors
+PASS  [390] 1  no link anywhere to /kiatpetch-muay-thai/2026-12-27 (the 404)
+PASS  [390] 1  no "See Sunday tickets" button
+PASS  [390] 1  all four date buttons say "Book tickets" and carry their own date
+PASS  [390]    no script errors
+PASS  [1440] 2  "Book tickets" for 2026-12-27 opens that night (day 2026-12-27, month 2026-12, heading shows "27 December")
+PASS  [1440] 2  "Book tickets" for 2027-01-03 opens that night (day 2027-01-03, month 2027-01, heading shows "3 January")
+PASS  [1440] 2  "Book tickets" for 2027-01-10 opens that night (day 2027-01-10, month 2027-01, heading shows "10 January")
+PASS  [1440] 2  "Book tickets" for 2027-01-17 opens that night (day 2027-01-17, month 2027-01, heading shows "17 January")
+PASS  [390] 2  "Book tickets" for 2026-12-27 opens that night (day 2026-12-27, month 2026-12, heading shows "27 December")
+PASS  [390] 2  "Book tickets" for 2027-01-03 opens that night (day 2027-01-03, month 2027-01, heading shows "3 January")
+PASS  [390] 2  "Book tickets" for 2027-01-10 opens that night (day 2027-01-10, month 2027-01, heading shows "10 January")
+PASS  [390] 2  "Book tickets" for 2027-01-17 opens that night (day 2027-01-17, month 2027-01, heading shows "17 January")
+PASS  [1440] 3  every element on the page outside the widget is left-aligned (buttons centre their own label)
+PASS  [1440] 3  hero: kicker, heading, line, times and buttons share one left edge
+PASS  [1440] 3  final call to action is left-aligned too
+PASS  [390] 3  every element on the page outside the widget is left-aligned (buttons centre their own label)
+PASS  [390] 3  hero: kicker, heading, line, times and buttons share one left edge
+PASS  [390] 3  final call to action is left-aligned too
+PASS      3  the booking widget is aligned exactly as it is without this page (21 parts compared)
+PASS      5  intro says "also known as KP Sunday Fight"
+PASS      5  first FAQ answer says it too
+PASS      5  the FAQ in the page's search data matches the first FAQ
+PASS      8  control: on a page without this fix the widget does show "Generally open for all RWS events"
+PASS  [1440] 8  Third Class card is shown
+PASS  [1440] 8  "Generally open for all RWS events" is gone from this page's widget, the rest of the line stays
+PASS  [390] 8  Third Class card is shown
+PASS  [390] 8  "Generally open for all RWS events" is gone from this page's widget, the rest of the line stays
+
+EVERY LINK AND BUTTON ON THE PAGE (outside the booking widget) AND WHERE IT GOES
+  Book Kiatpetch Tickets                       -> #book-tickets
+  Explore Upcoming Events                      -> #upcoming
+  Book tickets                                 -> #book-tickets  [then picks 2026-12-27 in the calendar]
+  Book tickets                                 -> #book-tickets  [then picks 2027-01-03 in the calendar]
+  Book tickets                                 -> #book-tickets  [then picks 2027-01-10 in the calendar]
+  Book tickets                                 -> #book-tickets  [then picks 2027-01-17 in the calendar]
+  Choose your Sunday in the booking section.   -> #book-tickets
+  Ringside guide                               -> /rajadamnern-stadium-seating/ringside
+  Club Class guide                             -> /rajadamnern-stadium-seating/club-class
+  LEO Section guide                            -> /rajadamnern-stadium-seating/leo-section
+  Third Class guide                            -> /rajadamnern-stadium-seating
+  Open in Google Maps                          -> https://www.google.com/maps/search/?api=1&query=Rajadamnern+Stadium+Bangkok
+  Seating guide                                -> /rajadamnern-stadium-seating
+  All Rajadamnern Stadium tickets              -> /rajadamnern-stadium-tickets
+  See the seating guide                        -> /rajadamnern-stadium-seating
+  Message MuayTix on WhatsApp                  -> https://wa.me/66922706095
+  Open in Google Maps                          -> https://www.google.com/maps/search/?api=1&query=Rajadamnern+Stadium+Bangkok
+  Book Kiatpetch Tickets                       -> #book-tickets
+  Book Kiatpetch Tickets                       -> #book-tickets
+PASS      every link that points inside the page has a target
+PASS  [1440]    no sideways overflow
+PASS  [390]    no sideways overflow
+
+34 passed, 0 failed

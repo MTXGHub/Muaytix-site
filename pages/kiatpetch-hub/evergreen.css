@@ -119,7 +119,7 @@
 .mtx-ke__faq a { font-weight: 700; color: var(--blue-dark); }
 
 /* 12. Final call to action, and the mobile bar */
-.mtx-ke__cta { background: var(--blue); color: #fff; padding: clamp(30px, 4.5vw, 52px) 0; text-align: center; }
+.mtx-ke__cta { background: var(--blue); color: #fff; padding: clamp(30px, 4.5vw, 52px) 0; }
 .mtx-ke__cta h2 { color: #fff; }
 .mtx-ke__cta .mtx-ke__btn { margin-top: 18px; }
 .mtx-ke__bar { display: none; }
@@ -141,3 +141,9 @@
 }
 @media (max-width: 420px) { .mtx-ke__trust { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { .mtx-ke__bar, .mtx-ke .mtx-ke__btn { transition: none; } }
+
+/* 13. Alignment. Tilda can centre text across a whole page and reaches every element, so this block says left once, with
+   enough weight to win, for everything on this page except the booking widget (which keeps its own alignment).
+   Button labels stay centred inside their buttons. */
+#mtx-ke.mtx-ke, #mtx-ke.mtx-ke :not(.muaytix-ticket-selector, .muaytix-ticket-selector *) { text-align: left; }
+#mtx-ke.mtx-ke .mtx-ke__btn { text-align: center; }

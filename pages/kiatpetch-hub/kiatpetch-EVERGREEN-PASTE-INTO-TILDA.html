@@ -115,7 +115,7 @@
 .mtx-ke__faq details p + p { margin-top: -4px; }
 .mtx-ke__faq a { font-weight: 700; color: var(--blue-dark); }
 
-.mtx-ke__cta { background: var(--blue); color: #fff; padding: clamp(30px, 4.5vw, 52px) 0; text-align: center; }
+.mtx-ke__cta { background: var(--blue); color: #fff; padding: clamp(30px, 4.5vw, 52px) 0; }
 .mtx-ke__cta h2 { color: #fff; }
 .mtx-ke__cta .mtx-ke__btn { margin-top: 18px; }
 .mtx-ke__bar { display: none; }
@@ -137,6 +137,9 @@
 }
 @media (max-width: 420px) { .mtx-ke__trust { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { .mtx-ke__bar, .mtx-ke .mtx-ke__btn { transition: none; } }
+
+#mtx-ke.mtx-ke, #mtx-ke.mtx-ke :not(.muaytix-ticket-selector, .muaytix-ticket-selector *) { text-align: left; }
+#mtx-ke.mtx-ke .mtx-ke__btn { text-align: center; }
 
 </style>
 
@@ -187,7 +190,7 @@
   <div class="mtx-ke__shell">
     <span class="mtx-ke__kicker">Meet Kiatpetch</span>
     <h2 id="mtx-ke-h-about">Sunday night at Rajadamnern</h2>
-    <p class="mtx-ke__text">Kiatpetch is the promotion behind the Sunday-night fight cards at Rajadamnern Stadium in Bangkok. Every Sunday, a full card of Thai bouts is fought in the stadium's ring, with the first fight at 6:00 PM.</p>
+    <p class="mtx-ke__text">Kiatpetch, also known as KP Sunday Fight, is the promotion behind the Sunday-night fight cards at Rajadamnern Stadium in Bangkok. Every Sunday, a full card of Thai bouts is fought in the stadium's ring, with the first fight at 6:00 PM.</p>
     <p class="mtx-ke__text">It is Muay Thai as it is watched in Thailand, in a working stadium. You do not need to know the sport. Take your seat, follow the fights and enjoy the night.</p>
   </div>
 </section>
@@ -259,7 +262,7 @@
   <div class="mtx-ke__shell">
     <h2 id="mtx-ke-h-faq">Questions</h2>
     <div class="mtx-ke__faq">
-      <details><summary>What is Kiatpetch Muay Thai?</summary><p>Kiatpetch is the promotion behind the Sunday-night fight cards at Rajadamnern Stadium in Bangkok. Every Sunday evening there is a card of Muay Thai bouts, with both five-round and three-round contests.</p></details>
+      <details><summary>What is Kiatpetch Muay Thai?</summary><p>Kiatpetch, also known as KP Sunday Fight, is the promotion behind the Sunday-night fight cards at Rajadamnern Stadium in Bangkok. Every Sunday evening there is a card of Muay Thai bouts, with both five-round and three-round contests.</p></details>
       <details><summary>What makes Sunday night different?</summary><p>Sunday night puts five-round and three-round bouts on one card, with live traditional music and a local crowd. The first fight is at 6:00 PM.</p></details>
       <details><summary>What time does the event start?</summary><p>Doors open at 5:00 PM and the first fight is at 6:00 PM. The night is expected to finish around 10:00 PM. These times are approximate and may change slightly on the night.</p></details>
       <details><summary>Which seating category should I choose?</summary><p>Every seat class watches the same fights. Ringside is closest to the ring. Club Class and LEO Section are elevated, and LEO Section is popular with local supporters. Third Class is the upper tier.</p><p>The seat classes and prices for a night appear in the booking section when you choose your date. <a href="/rajadamnern-stadium-seating">See the seating guide</a>.</p></details>
@@ -318,7 +321,7 @@
      "name": "What is Kiatpetch Muay Thai?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Kiatpetch is the promotion behind the Sunday-night fight cards at Rajadamnern Stadium in Bangkok. Every Sunday evening there is a card of Muay Thai bouts, with both five-round and three-round contests."
+      "text": "Kiatpetch, also known as KP Sunday Fight, is the promotion behind the Sunday-night fight cards at Rajadamnern Stadium in Bangkok. Every Sunday evening there is a card of Muay Thai bouts, with both five-round and three-round contests."
      }
     },
     {
@@ -385,7 +388,7 @@
 <script>
 
 (function () {
-  var CFG = {"api":"https://jlwopomkqeawrxlapwpc.supabase.co/functions/v1/availability","series":"kiatpetch","seriesPath":"/kiatpetch-muay-thai","pages":["2026-12-27"],"venue":"Rajadamnern Stadium","defaultStart":"18:00"};
+  var CFG = {"api":"https://jlwopomkqeawrxlapwpc.supabase.co/functions/v1/availability","series":"kiatpetch","seriesPath":"/kiatpetch-muay-thai","pages":[],"venue":"Rajadamnern Stadium","defaultStart":"18:00"};
   var root = document.getElementById('mtx-ke');
   if (!root) return;
 
@@ -417,6 +420,39 @@
       : { href: '#book-tickets', label: 'Book tickets' };
   }
 
+  
+  function pickNight(date) {
+    var tries = 0;
+    (function go() {
+      var m = document.querySelector('#book-tickets [data-months] [data-month="' + date.slice(0, 7) + '"]');
+      if (m) {
+        if (!/\bmtx-on\b/.test(m.className)) m.click();
+        var d = document.querySelector('#book-tickets [data-grid] [data-date="' + date + '"]');
+        if (d) { d.click(); return; }
+      }
+      if (++tries < 60) setTimeout(go, 150);
+    })();
+  }
+  function wire(a, date, t) {
+    if (t.href !== '#book-tickets') return;
+    a.setAttribute('data-date', date);
+    a.addEventListener('click', function (e) {
+      
+      e.preventDefault();
+      var b = document.getElementById('book-tickets');
+      if (b && b.scrollIntoView) b.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      pickNight(date);
+    });
+  }
+
+  
+  var HIDE = '(Generally open for all RWS events)', booking = document.getElementById('book-tickets');
+  function tidy() {
+    var n = booking.querySelectorAll('.mtx-why-note');
+    for (var i = 0; i < n.length; i++) if (n[i].textContent.replace(/\s+/g, ' ').trim() === HIDE) n[i].parentNode.removeChild(n[i]);
+  }
+  if (booking && window.MutationObserver) { new MutationObserver(tidy).observe(booking, { childList: true, subtree: true }); tidy(); }
+
   var section = document.getElementById('upcoming');
   var today = bangkokToday();
   fetch(CFG.api, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
@@ -433,7 +469,7 @@
       left.appendChild(el('span', 'mtx-ke__nextk', 'Next event'));
       left.appendChild(el('strong', '', say(first.date, { weekday: 'long', day: 'numeric', month: 'long' })));
       left.appendChild(el('span', 'mtx-ke__nextsub', CFG.venue + '. First fight ' + clock(first.startTime) + '.'));
-      var a = el('a', 'mtx-ke__btn mtx-ke__btn--white', t.label); a.href = t.href;
+      var a = el('a', 'mtx-ke__btn mtx-ke__btn--white', t.label); a.href = t.href; wire(a, first.date, t);
       box.textContent = ''; box.appendChild(left); box.appendChild(a);
 
       var list = document.getElementById('mtx-ke-more'); list.textContent = '';
@@ -441,7 +477,7 @@
         var tt = target(n), li = el('li'), info = el('div');
         info.appendChild(el('strong', '', say(n.date, { weekday: 'long', day: 'numeric', month: 'long' })));
         info.appendChild(el('span', '', 'First fight ' + clock(n.startTime)));
-        var b = el('a', 'mtx-ke__btn mtx-ke__btn--small', tt.label); b.href = tt.href;
+        var b = el('a', 'mtx-ke__btn mtx-ke__btn--small', tt.label); b.href = tt.href; wire(b, n.date, tt);
         li.appendChild(info); li.appendChild(b); list.appendChild(li);
       });
       if (nights.length > 1) list.className += ' has-rows';

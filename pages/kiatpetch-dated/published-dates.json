@@ -1,4 +1,5 @@
 {
-  "_rule": "The Sundays that have their own day-dated page. The main Kiatpetch page links a night to its page only if its date is in this list; every other night jumps to the booking selector. When a new dated page is built and pasted, add its date here and run `node gen-evergreen.mjs` in pages/kiatpetch-hub, then paste the main page again.",
-  "dates": ["2026-12-27"]
+  "_rule": "The Sundays that have their own day-dated page. The main Kiatpetch page links a night to its page only if its date is in this list; every other night opens the booking calendar on its own date. When a new dated page is built and pasted, add its date here and run `node gen-evergreen.mjs` in pages/kiatpetch-hub, then paste the main page again.",
+  "_now": "Empty on 25 December 2026: the 27 December page is built but not pasted into Tilda yet, so the main page must not link to it (the address is a 404 until it is). Put a date here only after that page is live and its address has been opened.",
+  "dates": []
 }

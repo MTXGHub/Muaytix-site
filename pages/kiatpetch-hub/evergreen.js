@@ -34,6 +34,44 @@
       : { href: '#book-tickets', label: 'Book tickets' };
   }
 
+  /* A date button that has no page of its own opens the booking calendar on that date. The jump to the widget still
+     happens first (it is an ordinary link, so it works even if this script fails); then this picks the month and the day
+     in the widget exactly as a guest tapping them would. It waits for the widget to finish drawing, and gives up quietly
+     after about nine seconds, leaving the guest at the calendar. */
+  function pickNight(date) {
+    var tries = 0;
+    (function go() {
+      var m = document.querySelector('#book-tickets [data-months] [data-month="' + date.slice(0, 7) + '"]');
+      if (m) {
+        if (!/\bmtx-on\b/.test(m.className)) m.click();
+        var d = document.querySelector('#book-tickets [data-grid] [data-date="' + date + '"]');
+        if (d) { d.click(); return; }
+      }
+      if (++tries < 60) setTimeout(go, 150);
+    })();
+  }
+  function wire(a, date, t) {
+    if (t.href !== '#book-tickets') return;
+    a.setAttribute('data-date', date);
+    a.addEventListener('click', function (e) {
+      /* The browser's own jump to #book-tickets is stopped: it looks like a Back press to the widget, which then steps back
+         to the dates. This scrolls to the booking section itself and then picks the night. */
+      e.preventDefault();
+      var b = document.getElementById('book-tickets');
+      if (b && b.scrollIntoView) b.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      pickNight(date);
+    });
+  }
+
+  /* The Third Class line "(Generally open for all RWS events)" is stored on the seat class, so it reaches every page. This
+     page does not carry it: it is taken out of this page's widget only, as soon as the widget draws it. */
+  var HIDE = '(Generally open for all RWS events)', booking = document.getElementById('book-tickets');
+  function tidy() {
+    var n = booking.querySelectorAll('.mtx-why-note');
+    for (var i = 0; i < n.length; i++) if (n[i].textContent.replace(/\s+/g, ' ').trim() === HIDE) n[i].parentNode.removeChild(n[i]);
+  }
+  if (booking && window.MutationObserver) { new MutationObserver(tidy).observe(booking, { childList: true, subtree: true }); tidy(); }
+
   var section = document.getElementById('upcoming');
   var today = bangkokToday();
   fetch(CFG.api, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
@@ -50,7 +88,7 @@
       left.appendChild(el('span', 'mtx-ke__nextk', 'Next event'));
       left.appendChild(el('strong', '', say(first.date, { weekday: 'long', day: 'numeric', month: 'long' })));
       left.appendChild(el('span', 'mtx-ke__nextsub', CFG.venue + '. First fight ' + clock(first.startTime) + '.'));
-      var a = el('a', 'mtx-ke__btn mtx-ke__btn--white', t.label); a.href = t.href;
+      var a = el('a', 'mtx-ke__btn mtx-ke__btn--white', t.label); a.href = t.href; wire(a, first.date, t);
       box.textContent = ''; box.appendChild(left); box.appendChild(a);
 
       var list = document.getElementById('mtx-ke-more'); list.textContent = '';
@@ -58,7 +96,7 @@
         var tt = target(n), li = el('li'), info = el('div');
         info.appendChild(el('strong', '', say(n.date, { weekday: 'long', day: 'numeric', month: 'long' })));
         info.appendChild(el('span', '', 'First fight ' + clock(n.startTime)));
-        var b = el('a', 'mtx-ke__btn mtx-ke__btn--small', tt.label); b.href = tt.href;
+        var b = el('a', 'mtx-ke__btn mtx-ke__btn--small', tt.label); b.href = tt.href; wire(b, n.date, tt);
         li.appendChild(info); li.appendChild(b); list.appendChild(li);
       });
       if (nights.length > 1) list.className += ' has-rows';

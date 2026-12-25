@@ -29,7 +29,7 @@ const icon = {
 
 const faq = [
   ['What is Kiatpetch Muay Thai?',
-   [`Kiatpetch is the promotion behind the Sunday-night fight cards at ${E.venue} in ${E.city}. Every Sunday evening there is a card of Muay Thai bouts, with both five-round and three-round contests.`]],
+   [`Kiatpetch, also known as KP Sunday Fight, is the promotion behind the Sunday-night fight cards at ${E.venue} in ${E.city}. Every Sunday evening there is a card of Muay Thai bouts, with both five-round and three-round contests.`]],
   ['What makes Sunday night different?',
    [`Sunday night puts five-round and three-round bouts on one card, with live traditional music and a local crowd. The first fight is at ${E.bellLabel}.`]],
   ['What time does the event start?',
@@ -109,7 +109,7 @@ ${css}
   <div class="mtx-ke__shell">
     <span class="mtx-ke__kicker">Meet Kiatpetch</span>
     <h2 id="mtx-ke-h-about">Sunday night at Rajadamnern</h2>
-    <p class="mtx-ke__text">Kiatpetch is the promotion behind the Sunday-night fight cards at ${E.venue} in ${E.city}. Every Sunday, a full card of Thai bouts is fought in the stadium's ring, with the first fight at ${E.bellLabel}.</p>
+    <p class="mtx-ke__text">Kiatpetch, also known as KP Sunday Fight, is the promotion behind the Sunday-night fight cards at ${E.venue} in ${E.city}. Every Sunday, a full card of Thai bouts is fought in the stadium's ring, with the first fight at ${E.bellLabel}.</p>
     <p class="mtx-ke__text">It is Muay Thai as it is watched in Thailand, in a working stadium. You do not need to know the sport. Take your seat, follow the fights and enjoy the night.</p>
   </div>
 </section>

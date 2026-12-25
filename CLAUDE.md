@@ -236,11 +236,11 @@ day-dated page for each night.** The rollout starts with Kiatpetch.
   no prices: the widget shows those), schedule, stadium, eight FAQs, final button. **The upcoming list reads the live
   calendar** (`availability` action `events`, series `kiatpetch`), hides a night six hours after it starts (Bangkok time),
   and needs no weekly editing. **A night links to its own page only if its date is in
-  `kiatpetch-dated/published-dates.json`**; every other night jumps to the booking widget. After each new dated page is
+  `kiatpetch-dated/published-dates.json`**; every other night's "Book tickets" button opens the booking calendar on that night's own date (it presses the month and day in the widget for the guest; `verify-fixes.mjs` proves it with the real widget). **The list is EMPTY on purpose (25 December 2026): the live page's "See Sunday tickets" link went to a 404 because the 27 December page was not pasted yet. Add a date only after that page is live and its address has been opened.** The page also centres nothing: Tilda centres text across a page, so the page sets left alignment with an id-weighted rule, and takes the Third Class line "(Generally open for all RWS events)" out of its own widget only (it is stored on the seat class, so every other page still shows it) After each new dated page is
   built: add the date there, run `node gen-evergreen.mjs`, paste the main page again. Shared facts (times, cutoff,
   address, WhatsApp, SEO text) come from `kiatpetch-dated/event.json`.
-  **What is deliberately NOT on it:** the interval, Dome Experience and main-card times (copied from the Knockout page, never
-  confirmed for Kiatpetch), "between 8 and 10 bouts", "KP Sunday Fight", "Sarama", and any claim about the promoter's size or
+  **"KP Sunday Fight" is on it by Jason's instruction (25 December 2026): intro and first FAQ, as "also known as".** **Booking cut-off:** the system closes sales 30 minutes before the start for every Kiatpetch night (`events.booking_cutoff_minutes` = 30, read 25 December), so the FAQ's 5:30 PM is correct for the system; Jason's rule is "until the event starts", which needs that number set to 0, his decision, not changed. **What is deliberately NOT on it:** the interval, Dome Experience and main-card times (copied from the Knockout page, never
+  confirmed for Kiatpetch), "between 8 and 10 bouts", "Sarama", and any claim about the promoter's size or
   history (a web search on 25 December found only third-party results listings: a Sunday "Kiatpetch" series at Rajadamnern,
   18:00 start, a guide saying 6:00 to 10:00 PM; nothing from the stadium or promoter about formats or background).
   The late-entry line is kept as Jason's own wording (his word, 25 December). The five-round and three-round description is
