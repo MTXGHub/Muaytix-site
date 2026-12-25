@@ -1,0 +1,23 @@
+PASS  every line of your original is still in the page, in order, except the five availability-label lines
+PASS  the booking widget mount is exactly as it was
+PASS  hero, headings, copy, schedule, seating text and booking section are untouched (only the five lines above differ, plus the new link)
+PASS  nothing banned in what was added (Limited, Sold out, choose seats, em dash, scarcity)
+PASS  the link goes to the dated page address
+PASS  that address is the canonical address in the dated page's Tilda settings
+PASS  [1440] no "On sale", "Not on sale" or "Not currently on sale" anywhere in the permanent text
+PASS  [1440] Third Class now shows its own strapline
+PASS  [1440] next-event band is visible and says Sunday 27 December 2026
+PASS  [1440] band sits directly under the hero, above the first content section
+PASS  [1440] band text is left-aligned even on a host that centres everything
+PASS  [1440] no sideways overflow, no script errors
+PASS  clicking "See Sunday tickets" requests /kiatpetch-muay-thai/2026-12-27
+PASS  [390] no "On sale", "Not on sale" or "Not currently on sale" anywhere in the permanent text
+PASS  [390] Third Class now shows its own strapline
+PASS  [390] next-event band is visible and says Sunday 27 December 2026
+PASS  [390] band sits directly under the hero, above the first content section
+PASS  [390] band text is left-aligned even on a host that centres everything
+PASS  [390] no sideways overflow, no script errors
+PASS  link still shows at 23:59 Bangkok on the night (before 6 hours after the start)
+PASS  link hides itself at 00:01 Bangkok the next day (6 hours after the start)
+
+21 passed, 0 failed
