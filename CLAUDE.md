@@ -228,6 +228,7 @@ day-dated page for each night.** The rollout starts with Kiatpetch.
   the widget reads them, and one live "Third Class from" line and the structured-data Offers come from the same
   `availability` answer. It switches itself to closed at the cutoff (17:30 Bangkok) and to finished six hours after the
   start. It makes **no "pre-purchased" claim**, because only RWS Saturdays are pre-bought.
+- **ABORTED 25 December 2026 (Jason): the rebuilt evergreen page is NOT to be pasted. The live page stays as it was, `pages/kiatpetch-hub/live-source-2026-12-25.html` (paste copy `kiatpetch-ORIGINAL-LIVE-PASTE-INTO-TILDA.html`, byte for byte the same).** The rebuild below is kept in git only as a record; do not offer it again unless he asks. He judged it poor design (plain, thin on Kiatpetch facts, a mess on desktop) and said I must build with initiative, not wait to be spoon-fed.
 - **Main (evergreen) page, `pages/kiatpetch-hub/`.** Rebuilt on 25 December 2026 to Jason's brief by `node gen-evergreen.mjs`
   (`evergreen.css`, `evergreen.js`); `verify-evergreen.mjs` (64 checks, real browser, frozen clock, faked calendar).
   `live-source-2026-12-25.html` is the page exactly as it was live that morning (kept as the record). Order: hero,
