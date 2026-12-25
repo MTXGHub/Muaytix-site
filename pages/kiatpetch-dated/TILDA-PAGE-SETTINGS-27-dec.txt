@@ -1,0 +1,28 @@
+KIATPETCH MUAY THAI, SUNDAY 27 DECEMBER 2026: Tilda page settings for /kiatpetch-muay-thai/2026-12-27
+========================================================
+Page settings, not part of the HTML block.
+
+SEO TITLE
+Muay Thai Bangkok, 27 December 2026 | Kiatpetch Tickets
+
+META DESCRIPTION
+Book Kiatpetch Muay Thai tickets for Sunday 27 December 2026 at Rajadamnern Stadium, Bangkok. Doors open at 5pm, first fight at 6pm.
+
+SOCIAL TITLE (Open Graph)
+Kiatpetch Muay Thai | 27 December 2026
+
+SOCIAL DESCRIPTION (Open Graph)
+Book Kiatpetch Muay Thai tickets for Sunday 27 December 2026 at Rajadamnern Stadium, Bangkok. Doors open at 5pm, first fight at 6pm.
+
+SOCIAL IMAGE
+https://static.tildacdn.com/tild6364-3165-4631-a135-656136313164/1000007575.jpg
+
+URL
+/kiatpetch-muay-thai/2026-12-27
+
+CANONICAL
+https://muaytix.com/kiatpetch-muay-thai/2026-12-27
+(Tilda: Page settings, Facebook and SEO, Canonical. It must be this page's own address, not the permanent page.)
+
+H1
+Already in the block, exactly one. Do not add another in Tilda.

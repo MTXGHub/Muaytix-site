@@ -1,0 +1,26 @@
+<div class="mtx-kdn" id="mtx-kdn" hidden>
+<style>
+.mtx-kdn, .mtx-kdn * { box-sizing: border-box; }
+.mtx-kdn { font-family: "Barlow", "Helvetica Neue", Helvetica, Arial, sans-serif; background: #0b0b0d; color: #fff; padding: 18px 0; }
+.mtx-kdn[hidden] { display: none !important; }
+.mtx-kdn__in { width: min(100% - 32px, 1080px); margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; }
+.mtx-kdn p { margin: 0; font-size: 18px; font-weight: 600; color: #fff; }
+.mtx-kdn p strong { font-family: "Barlow Condensed", "Arial Narrow", sans-serif; font-weight: 800; font-size: 22px; text-transform: uppercase; letter-spacing: .02em; }
+.mtx-kdn a { display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; background: #1f5bff; color: #fff; text-decoration: none;
+  font-family: "Barlow Condensed", "Arial Narrow", sans-serif; font-weight: 800; font-size: 17px; letter-spacing: .07em; text-transform: uppercase; }
+.mtx-kdn a:hover { background: #1545cf; color: #fff; }
+</style>
+<div class="mtx-kdn__in">
+  <p><strong>Next Kiatpetch Muay Thai night</strong><br>Sunday 27 December 2026 at Rajadamnern Stadium</p>
+  <a href="/kiatpetch-muay-thai/2026-12-27">See Sunday tickets</a>
+</div>
+<script>
+/* Shows until the night is over, then hides itself, so it never points at a finished night. */
+(function () {
+  var el = document.getElementById('mtx-kdn');
+  if (!el) return;
+  var over = Date.parse('2026-12-27T18:00:00+07:00') + 6 * 3600000;
+  if (!isNaN(over) && Date.now() < over) el.hidden = false;
+})();
+</script>
+</div>

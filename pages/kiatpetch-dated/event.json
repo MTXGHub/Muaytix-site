@@ -1,0 +1,29 @@
+{
+  "_rule": "Everything that changes from one night to the next lives here. gen.mjs reads this file; the page template and shared copy do not contain dates, times or event keys. For the next dated page: copy this folder's file, change these values, run `node gen.mjs`.",
+  "eventKey": "kiatpetch_2026_12_27",
+  "seriesName": "Kiatpetch Muay Thai",
+  "dateLong": "Sunday 27 December 2026",
+  "dateShort": "27 December 2026",
+  "dayName": "Sunday",
+  "dayParty": "Sunday night",
+  "startLocalISO": "2026-12-27T18:00:00+07:00",
+  "doorsLocalISO": "2026-12-27T17:00:00+07:00",
+  "doorsLabel": "5:00 PM",
+  "bellLabel": "6:00 PM",
+  "cutoffMinutes": 30,
+  "cutoffLabel": "5:30 PM",
+  "path": "/kiatpetch-muay-thai/2026-12-27",
+  "seriesPath": "/kiatpetch-muay-thai",
+  "origin": "https://muaytix.com",
+  "venue": "Rajadamnern Stadium",
+  "street": "Ratchadamnoen Nok Road",
+  "city": "Bangkok",
+  "country": "TH",
+  "heroImage": "https://static.tildacdn.com/tild6364-3165-4631-a135-656136313164/1000007575.jpg",
+  "whatsapp": "https://wa.me/66922706095",
+  "mapUrl": "https://www.google.com/maps/search/?api=1&query=Rajadamnern+Stadium+Bangkok",
+  "seo": {
+    "title": "Muay Thai Bangkok, 27 December 2026 | Kiatpetch Tickets",
+    "description": "Book Kiatpetch Muay Thai tickets for Sunday 27 December 2026 at Rajadamnern Stadium, Bangkok. Doors open at 5pm, first fight at 6pm."
+  }
+}

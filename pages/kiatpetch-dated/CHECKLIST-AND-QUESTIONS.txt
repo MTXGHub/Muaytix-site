@@ -1,0 +1,56 @@
+KIATPETCH, SUNDAY 27 DECEMBER 2026: before it goes live
+==========================================================
+
+Address: /kiatpetch-muay-thai/2026-12-27
+
+WHAT IS IN THIS FOLDER (all generated, do not edit the paste files by hand)
+  kiatpetch-27-DEC-PASTE-INTO-TILDA.html      the page. One HTML block (Tilda T123).
+  TILDA-PAGE-SETTINGS-27-dec.txt              title, description, social text, canonical.
+  kiatpetch-PERMANENT-PAGE-next-night-block-PASTE-INTO-TILDA.html
+                                              small banner for the permanent Kiatpetch page.
+  event.json                                  everything that changes night to night.
+
+PUBLISHING CHECKLIST
+  1. New Tilda page at /kiatpetch-muay-thai/2026-12-27. Add one HTML block and paste the page file.
+  2. Paste the page settings text (title, description, social text). Set the canonical to the page's own address.
+  3. Check no redirect points away from that address (Cloudflare and Tilda; cannot be checked from here).
+  4. Publish. On a phone, check the booking widget loads and shows Sunday only (no calendar).
+  5. Check the blue booking bar at the bottom of the phone screen appears as you scroll past the booking section.
+     (It is fixed to the screen; Tilda wrappers are the one thing I could not test.)
+  6. Make one test booking as far as the Stripe page, then press Stripe's back arrow. It should land on this page,
+     not /payment-failed. (The live checkout already accepts this address: read back, create-checkout v21.)
+  7. Add the "next night" block to the permanent Kiatpetch page, above the booking. It hides itself after Sunday.
+  8. After 5:30 PM Bangkok on Sunday the page switches itself to "Booking for this night has closed".
+
+WHAT I PROVED (61 checks, real browser, clock frozen, availability answer faked)
+  Open, fully booked, booking closed (17:29 open, 17:31 closed), finished, and availability failing (page stays open).
+  No sideways scroll at 1440, 1280, 860, 620 and 390. Contrast on every piece of text. One H1.
+  Prices and availability are never typed into the page: the booking widget and one live line read them.
+  Structured data: the Offers are written from the live answer, only for classes on sale. Static data has none.
+  Not checked: the live site, real fonts and photos (blocked here), the widget itself on this page.
+
+THINGS I LEFT OUT OR CHANGED FROM THE BRIEF, AND WHY
+  "Pre-purchased inventory": not said anywhere on the page. Only RWS Saturdays are pre-bought. Kiatpetch tickets are
+     not held in advance, so "pre-booked" or "guaranteed" wording would be untrue here.
+  Fight card: none supplied, so the section is left out, as the brief says.
+  Interval, Dome Experience, finishing time: not on the page.
+  Countdown timers and scarcity wording: none.
+
+PLEASE CONFIRM
+  1. DELIVERY LINE. The page says "Your tickets will arrive within 24 hours." (the same line as the thank-you page).
+     It is the only timing on the page. Keep or cut?
+  2. SEATING FAQ. I kept it to what is certain: you choose the seat class and number of tickets. I did not say
+     "seated together" or explain how seats are picked, because those are the lines that give guests new questions.
+     Send wording if you want more.
+  3. LIVE MUSIC. "Live traditional music plays during the fights" comes from your brief. I could not check it
+     anywhere else in the project.
+  4. DOORS 5:00 PM comes from your brief. First fight 6:00 PM is confirmed in the database (18:00 Bangkok).
+  5. PERMANENT KIATPETCH PAGE. Its source is not in the project, so I cannot remove its hard-coded availability
+     labels or reword its seating text. Paste me its live text and I will make only those changes. The banner
+     block is ready now.
+  6. SOCIAL IMAGE. I used the stadium photo already on the site. Give me a different one if you want it.
+  7. WIDGET HEADER. I do not know whether the header with the "bookable classes first" order is pasted. With only
+     Third Class on sale, the page works either way, but the old header shows the sold-out classes at full size.
+
+THE NEXT DATED PAGE
+  Copy event.json, change the date, times and event key, run `node gen.mjs`. The copy is shared; only the values change.

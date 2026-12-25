@@ -215,6 +215,19 @@ also ships everything else in `widget.js` that was not in the last header Jason 
 pasting (10 October)**: at least the one-currency sentence built 28 November. Which header
 is live now is not known from here.
 
+### Kiatpetch Sunday 27 December page (built 25 December 2026, NOT yet pasted)
+
+`pages/kiatpetch-dated/`, a day-dated, last-minute sales page built from Jason's own brief (he said not to adapt an old
+page, so it is new). Address `/kiatpetch-muay-thai/2026-12-27`. **Everything that changes night to night is in
+`event.json`**; `gen.mjs` writes the paste file, the Tilda settings text and a small banner block for the permanent
+Kiatpetch page; `verify.mjs` proves it (61 checks, real browser, clock frozen). The widget is mounted locked to the
+night (`data-event-id`, no calendar). Prices and availability are never typed in: the widget reads them, and one live
+"Third Class from" line and the structured-data Offers come from the same `availability` answer. The page switches
+itself to closed at the cutoff (17:30 Bangkok) and to finished six hours after the start. It makes **no
+"pre-purchased" claim**, because only RWS Saturdays are pre-bought. The permanent Kiatpetch page's source is not in the
+repo, so its hard-coded labels are not yet changed. Open questions are in `CHECKLIST-AND-QUESTIONS.txt`.
+`create-checkout` v21 already accepts `/kiatpetch-muay-thai/YYYY-MM-DD` (read back 25 December).
+
 ### Fonts
 
 **Barlow** for body, **Barlow Condensed** for headings and buttons. No page loads
