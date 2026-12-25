@@ -6,7 +6,7 @@ Address: /kiatpetch-muay-thai/2026-12-27
 WHAT IS IN THIS FOLDER (all generated, do not edit the paste files by hand)
   kiatpetch-27-DEC-PASTE-INTO-TILDA.html      the page. One HTML block (Tilda T123).
   TILDA-PAGE-SETTINGS-27-dec.txt              title, description, social text, canonical.
-  ../kiatpetch-hub/kiatpetch-HUB-PASTE-INTO-TILDA.html
+  ../kiatpetch-hub/kiatpetch-EVERGREEN-PASTE-INTO-TILDA.html
                                               the main Kiatpetch page (the one that stays all year), amended.
   event.json                                  everything that changes night to night.
 
@@ -19,7 +19,7 @@ PUBLISHING CHECKLIST
      (It is fixed to the screen; Tilda wrappers are the one thing I could not test.)
   6. Make one test booking as far as the Stripe page, then press Stripe's back arrow. It should land on this page,
      not /payment-failed. (The live checkout already accepts this address: read back, create-checkout v21.)
-  7. Replace the main Kiatpetch page's HTML block with ../kiatpetch-hub/kiatpetch-HUB-PASTE-INTO-TILDA.html.
+  7. Replace the main Kiatpetch page's HTML block with ../kiatpetch-hub/kiatpetch-EVERGREEN-PASTE-INTO-TILDA.html.
      It adds a blue "Next Kiatpetch night" band under the top section and removes the four "On sale" labels.
      The band hides itself six hours after Sunday starts.
   8. After 5:30 PM Bangkok on Sunday the page switches itself to "Booking for this night has closed".
@@ -51,7 +51,7 @@ PLEASE CONFIRM
   3. LIVE MUSIC. "Live traditional music plays during the fights" comes from your brief. I could not check it
      anywhere else in the project.
   4. DOORS 5:00 PM comes from your brief. First fight 6:00 PM is confirmed in the database (18:00 Bangkok).
-  5. (Done 25 December: Jason pasted the main page; the amended version is in ../kiatpetch-hub/.)
+  5. (Done 25 December: the main page is rebuilt in ../kiatpetch-hub/.)
   6. SOCIAL IMAGE. I used the stadium photo already on the site. Give me a different one if you want it.
   7. WIDGET HEADER. I do not know whether the header with the "bookable classes first" order is pasted. With only
      Third Class on sale, the page works either way, but the old header shows the sold-out classes at full size.

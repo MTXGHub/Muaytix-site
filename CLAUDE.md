@@ -227,14 +227,24 @@ day-dated page for each night.** The rollout starts with Kiatpetch.
   the widget reads them, and one live "Third Class from" line and the structured-data Offers come from the same
   `availability` answer. It switches itself to closed at the cutoff (17:30 Bangkok) and to finished six hours after the
   start. It makes **no "pre-purchased" claim**, because only RWS Saturdays are pre-bought.
-- **Main page, `pages/kiatpetch-hub/`.** `live-source-2026-12-25.html` is the live page exactly as Jason pasted it;
-  `gen.mjs` applies only the brief's essential changes (each edit asserts it matched once): the four hard-coded "On sale" /
-  "Not on sale" labels removed (they stated availability for no date and contradicted the real night), Third Class given its
-  database strapline in place of "Not currently on sale", and a blue "Next Kiatpetch night" band under the top section that
-  links to the dated page and hides itself six hours after that night starts (it reads `../kiatpetch-dated/event.json`).
-  `verify.mjs` (17 checks) also proves every other word on the page is unchanged. The page's own wording "unassigned
-  seating" on the LEO card (Jason's copy) is left as it was.
-- **The next dated page:** change `event.json`, run both `gen.mjs`. Open items are in `CHECKLIST-AND-QUESTIONS.txt`.
+- **Main (evergreen) page, `pages/kiatpetch-hub/`.** Rebuilt on 25 December 2026 to Jason's brief by `node gen-evergreen.mjs`
+  (`evergreen.css`, `evergreen.js`); `verify-evergreen.mjs` (64 checks, real browser, frozen clock, faked calendar).
+  `live-source-2026-12-25.html` is the page exactly as it was live that morning (kept as the record). Order: hero,
+  **upcoming Kiatpetch events**, booking widget (`data-series="kiatpetch"`, unchanged) with the reassurance directly under
+  it, intro, the two fight formats, atmosphere, a short seat-class strip (sections and straplines only, no availability,
+  no prices: the widget shows those), schedule, stadium, eight FAQs, final button. **The upcoming list reads the live
+  calendar** (`availability` action `events`, series `kiatpetch`), hides a night six hours after it starts (Bangkok time),
+  and needs no weekly editing. **A night links to its own page only if its date is in
+  `kiatpetch-dated/published-dates.json`**; every other night jumps to the booking widget. After each new dated page is
+  built: add the date there, run `node gen-evergreen.mjs`, paste the main page again. Shared facts (times, cutoff,
+  address, WhatsApp, SEO text) come from `kiatpetch-dated/event.json`.
+  **What is deliberately NOT on it:** the interval, Dome Experience and main-card times (copied from the Knockout page, never
+  confirmed for Kiatpetch), "between 8 and 10 bouts", "KP Sunday Fight", "Sarama", and any claim about the promoter's size or
+  history (a web search on 25 December found only third-party results listings: a Sunday "Kiatpetch" series at Rajadamnern,
+  18:00 start, a guide saying 6:00 to 10:00 PM; nothing from the stadium or promoter about formats or background).
+  The late-entry line is kept as Jason's own wording (his word, 25 December). The five-round and three-round description is
+  Jason's own (both formats on one card); no round lengths are stated. The earlier quick-fix of the old page was withdrawn.
+- **The next dated page:** change `event.json` (or copy it), run `kiatpetch-dated/gen.mjs`. Open items are in `CHECKLIST-AND-QUESTIONS.txt`.
   `create-checkout` v21 already accepts `/kiatpetch-muay-thai/YYYY-MM-DD` (read back 25 December).
 
 ### Fonts

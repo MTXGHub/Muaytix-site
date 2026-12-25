@@ -1,0 +1,28 @@
+KIATPETCH MUAY THAI SUNDAYS: Tilda page settings for /kiatpetch-muay-thai
+========================================================
+Page settings, not part of the HTML block. The page address does not change.
+
+SEO TITLE
+Kiatpetch Muay Thai Bangkok | Sunday Night Tickets
+
+META DESCRIPTION
+Experience Kiatpetch Muay Thai every Sunday at Rajadamnern Stadium, Bangkok. Explore seating options, upcoming fight nights and book tickets with MuayTix.
+
+SOCIAL TITLE (Open Graph)
+Kiatpetch Muay Thai Sundays | MuayTix
+
+SOCIAL DESCRIPTION (Open Graph)
+Experience Kiatpetch Muay Thai every Sunday at Rajadamnern Stadium, Bangkok. Explore seating options, upcoming fight nights and book tickets with MuayTix.
+
+SOCIAL IMAGE
+https://static.tildacdn.com/tild6364-3165-4631-a135-656136313164/1000007575.jpg
+
+URL
+/kiatpetch-muay-thai
+
+CANONICAL
+https://muaytix.com/kiatpetch-muay-thai
+(Tilda: Page settings, Facebook and SEO, Canonical. This page's own address.)
+
+H1
+Already in the block, exactly one. Do not add another in Tilda.

@@ -1,0 +1,4 @@
+{
+  "_rule": "The Sundays that have their own day-dated page. The main Kiatpetch page links a night to its page only if its date is in this list; every other night jumps to the booking selector. When a new dated page is built and pasted, add its date here and run `node gen-evergreen.mjs` in pages/kiatpetch-hub, then paste the main page again.",
+  "dates": ["2026-12-27"]
+}

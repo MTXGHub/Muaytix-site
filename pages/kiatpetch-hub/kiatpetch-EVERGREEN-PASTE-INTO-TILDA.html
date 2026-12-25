@@ -1,0 +1,465 @@
+<div class="mtx-ke" id="mtx-ke">
+<style>
+
+.mtx-ke, .mtx-ke * { box-sizing: border-box; }
+.mtx-ke {
+  --ink: #0b0b0d; --blue: #1f5bff; --blue-dark: #1545cf; --paper: #f2f2f2; --line: #dcdce1; --muted: #55555c; --soft: #d3d4da;
+  font-family: "Barlow", "Helvetica Neue", Helvetica, Arial, sans-serif; color: var(--ink); line-height: 1.55; -webkit-font-smoothing: antialiased;
+}
+
+:where(.mtx-ke) :is(p, h1, h2, h3, ul, ol, dl, dd, dt, figure) { margin: 0; padding: 0; }
+:where(.mtx-ke) :is(ul, ol) { list-style: none; }
+.mtx-ke a { color: inherit; }
+.mtx-ke img { display: block; max-width: 100%; height: auto; }
+.mtx-ke__shell { width: min(100% - 32px, 1120px); margin: 0 auto; }
+.mtx-ke :is(a, summary, button):focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+.mtx-ke__dark :is(a, summary, button):focus-visible, .mtx-ke__hero :is(a, summary):focus-visible, .mtx-ke__cta :is(a):focus-visible { outline-color: #fff; }
+.mtx-ke #mtx-booking :is(h1, h2, h3, h4) { color: inherit; text-transform: none; }
+
+.mtx-ke :is(h1, h2, h3) { font-family: "Barlow Condensed", "Arial Narrow", Impact, sans-serif; font-weight: 800; text-transform: uppercase; letter-spacing: .01em; }
+.mtx-ke h2 { font-size: clamp(30px, 4.4vw, 44px); line-height: 1.03; }
+.mtx-ke h3 { font-size: 22px; line-height: 1.12; }
+.mtx-ke__kicker { display: block; margin-bottom: 8px; font-family: "Barlow Condensed", "Arial Narrow", sans-serif; font-weight: 800;
+  font-size: 14px; letter-spacing: .13em; text-transform: uppercase; color: var(--blue-dark); }
+.mtx-ke__dark .mtx-ke__kicker, .mtx-ke__hero .mtx-ke__kicker, .mtx-ke__cta .mtx-ke__kicker { color: #fff; }
+.mtx-ke__lead { margin-top: 12px; max-width: 64ch; font-size: 18px; }
+.mtx-ke__text { margin-top: 14px; max-width: 66ch; font-size: 17px; }
+
+.mtx-ke .mtx-ke__btn {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: 8px 26px; border: 2px solid transparent;
+  background: var(--blue); color: #fff; text-align: center; line-height: 1.15; text-decoration: none; cursor: pointer;
+  font-family: "Barlow Condensed", "Arial Narrow", sans-serif; font-weight: 800; font-size: 18px; letter-spacing: .07em; text-transform: uppercase;
+  transition: background .2s ease, color .2s ease;
+}
+.mtx-ke .mtx-ke__btn:hover { background: var(--blue-dark); color: #fff; }
+.mtx-ke .mtx-ke__btn--ghost { background: transparent; border-color: #fff; }
+.mtx-ke .mtx-ke__btn--ghost:hover { background: #fff; color: var(--ink); }
+.mtx-ke .mtx-ke__btn--white { background: #fff; color: var(--ink); }
+.mtx-ke .mtx-ke__btn--white:hover { background: var(--ink); color: #fff; }
+.mtx-ke .mtx-ke__btn--small { min-height: 46px; padding: 6px 20px; font-size: 16px; }
+
+.mtx-ke__hero { color: #fff; padding: clamp(28px, 5vw, 60px) 0 clamp(26px, 4vw, 44px); background-color: var(--ink);
+  background-image: linear-gradient(100deg, rgba(11,11,13,.95) 0%, rgba(11,11,13,.88) 55%, rgba(11,11,13,.78) 100%), url("https://static.tildacdn.com/tild6364-3165-4631-a135-656136313164/1000007575.jpg");
+  background-size: cover; background-position: center 38%; }
+.mtx-ke__hero h1 { font-size: clamp(40px, 8.4vw, 80px); line-height: .94; color: #fff; }
+.mtx-ke__herolead { margin-top: 12px; max-width: 34ch; font-family: "Barlow Condensed", "Arial Narrow", sans-serif; font-weight: 700;
+  font-size: clamp(22px, 3.4vw, 30px); line-height: 1.15; color: #fff; }
+.mtx-ke__chips { display: flex; flex-wrap: wrap; gap: 10px 24px; margin-top: 18px; }
+.mtx-ke__chips li { border-left: 3px solid var(--blue); padding-left: 12px; font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+  font-weight: 800; font-size: 22px; line-height: 1.1; text-transform: uppercase; color: #fff; }
+.mtx-ke__chips li span { display: block; font-family: "Barlow", Arial, sans-serif; font-weight: 400; font-size: 14px; text-transform: none; }
+.mtx-ke__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+
+.mtx-ke__upcoming { padding: clamp(30px, 4.5vw, 52px) 0; background: #fff; scroll-margin-top: 80px; }
+.mtx-ke__next { display: none; margin-top: 20px; padding: clamp(18px, 3vw, 28px); background: var(--blue); color: #fff;
+  align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px 24px; }
+.mtx-ke__next strong { display: block; margin-top: 2px; font-family: "Barlow Condensed", "Arial Narrow", sans-serif; font-weight: 800;
+  font-size: clamp(30px, 5.6vw, 50px); line-height: 1; text-transform: uppercase; color: #fff; }
+.mtx-ke__nextk { display: block; font-family: "Barlow Condensed", "Arial Narrow", sans-serif; font-weight: 800; font-size: 14px; letter-spacing: .13em; text-transform: uppercase; color: #fff; }
+.mtx-ke__nextsub { display: block; margin-top: 4px; font-size: 17px; color: #fff; }
+.mtx-ke__more { display: none; margin-top: 0; border-top: 1px solid var(--line); }
+.mtx-ke__more li { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px 18px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.mtx-ke__more strong { display: block; font-family: "Barlow Condensed", "Arial Narrow", sans-serif; font-weight: 800; font-size: 22px; line-height: 1.1; text-transform: uppercase; }
+.mtx-ke__more span { display: block; margin-top: 2px; font-size: 15px; color: var(--muted); }
+.mtx-ke__upnote { margin-top: 18px; font-size: 16px; color: var(--muted); }
+.mtx-ke__upcoming[data-up="ok"] .mtx-ke__next { display: flex; }
+.mtx-ke__upcoming[data-up="ok"] .mtx-ke__more.has-rows { display: block; }
+.mtx-ke__upcoming[data-up="ok"] .mtx-ke__fallback { display: none; }
+
+.mtx-ke__booking { background: var(--ink); color: #fff; padding: clamp(32px, 5vw, 60px) 0; scroll-margin-top: 80px; }
+.mtx-ke__booking h2 { color: #fff; }
+.mtx-ke__booking .mtx-ke__lead { color: var(--soft); }
+.mtx-ke__panel { margin-top: 22px; background: #fff; color: var(--ink); padding: clamp(14px, 2.6vw, 28px); }
+.mtx-ke .muaytix-ticket-selector { min-height: 320px; }
+.mtx-ke__trust { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px 20px; margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--line); }
+.mtx-ke__trust li { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; font-weight: 600; }
+.mtx-ke__trust svg { flex: none; width: 22px; height: 22px; margin-top: 1px; stroke: var(--blue-dark); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.mtx-ke__receipt { margin-top: 16px; padding: 12px 14px; background: var(--paper); font-size: 15px; }
+
+.mtx-ke__band { padding: clamp(34px, 5vw, 64px) 0; background: #fff; }
+.mtx-ke__band--paper { background: var(--paper); }
+.mtx-ke__dark { background: #18181d; color: #fff; }
+.mtx-ke__dark h2 { color: #fff; }
+.mtx-ke__dark .mtx-ke__text { color: var(--soft); }
+.mtx-ke__formats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 24px; }
+.mtx-ke__format { padding: 22px; background: #fff; border: 1px solid var(--line); border-top: 6px solid var(--blue); }
+.mtx-ke__big { display: block; font-family: "Barlow Condensed", "Arial Narrow", sans-serif; font-weight: 800; font-size: 84px; line-height: .9; color: var(--blue-dark); }
+.mtx-ke__format h3 { margin-top: 8px; }
+.mtx-ke__format p { margin-top: 8px; font-size: 16px; color: var(--muted); }
+.mtx-ke__split { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(20px, 4vw, 48px); align-items: center; }
+.mtx-ke__points { margin-top: 18px; }
+.mtx-ke__points li { padding: 12px 0 12px 16px; border-left: 3px solid var(--blue); margin-top: 10px; background: rgba(255,255,255,.06); font-size: 17px; color: #fff; }
+.mtx-ke__photo img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.mtx-ke__seats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 22px; }
+.mtx-ke__seat { display: flex; gap: 14px; padding: 16px; background: #fff; border: 1px solid var(--line); }
+.mtx-ke__sw { flex: none; width: 8px; border-radius: 2px; }
+.mtx-ke__seat strong { display: block; font-family: "Barlow Condensed", "Arial Narrow", sans-serif; font-weight: 800; font-size: 22px; line-height: 1.1; text-transform: uppercase; }
+.mtx-ke__seat span { display: block; margin-top: 3px; font-size: 15px; color: var(--muted); }
+.mtx-ke__seat a { display: inline-block; margin-top: 6px; font-weight: 700; color: var(--blue-dark); }
+.mtx-ke__timeline { margin-top: 22px; border-top: 1px solid var(--line); max-width: 760px; }
+.mtx-ke__timeline li { display: grid; grid-template-columns: 150px 1fr; gap: 16px; padding: 15px 0; border-bottom: 1px solid var(--line); }
+.mtx-ke__time { font-family: "Barlow Condensed", "Arial Narrow", sans-serif; font-weight: 800; font-size: 20px; color: var(--blue-dark); }
+.mtx-ke__timeline strong { display: block; font-size: 17px; }
+.mtx-ke__timeline em { display: block; margin-top: 2px; font-style: normal; font-size: 15px; color: var(--muted); }
+.mtx-ke__note { margin-top: 18px; max-width: 66ch; padding-left: 14px; border-left: 3px solid var(--blue); font-size: 15px; color: var(--muted); }
+.mtx-ke__links { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 16px; }
+.mtx-ke__links a { font-weight: 700; color: var(--blue-dark); }
+.mtx-ke__faq { margin-top: 20px; max-width: 800px; border-top: 1px solid var(--line); }
+.mtx-ke__faq details { border-bottom: 1px solid var(--line); }
+.mtx-ke__faq summary { position: relative; cursor: pointer; list-style: none; padding: 16px 34px 16px 0;
+  font-family: "Barlow Condensed", "Arial Narrow", sans-serif; font-weight: 800; font-size: 21px; text-transform: uppercase; }
+.mtx-ke__faq summary::-webkit-details-marker { display: none; }
+.mtx-ke__faq summary::after { content: "+"; position: absolute; right: 4px; top: 11px; font-size: 28px; font-weight: 700; color: var(--blue-dark); }
+.mtx-ke__faq details[open] summary::after { content: "\2212"; }
+.mtx-ke__faq details p { margin: 0 0 14px; max-width: 68ch; font-size: 16px; }
+.mtx-ke__faq details p + p { margin-top: -4px; }
+.mtx-ke__faq a { font-weight: 700; color: var(--blue-dark); }
+
+.mtx-ke__cta { background: var(--blue); color: #fff; padding: clamp(30px, 4.5vw, 52px) 0; text-align: center; }
+.mtx-ke__cta h2 { color: #fff; }
+.mtx-ke__cta .mtx-ke__btn { margin-top: 18px; }
+.mtx-ke__bar { display: none; }
+@media (max-width: 860px) {
+  .mtx-ke__split { grid-template-columns: 1fr; }
+  .mtx-ke__trust { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 760px) {
+  .mtx-ke__bar { display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 9990; padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+    background: var(--ink); transform: translateY(110%); visibility: hidden; transition: transform .25s ease, visibility 0s linear .25s; }
+  .mtx-ke__bar.is-on { transform: none; visibility: visible; transition: transform .25s ease, visibility 0s; }
+  .mtx-ke__bar .mtx-ke__btn { width: 100%; }
+}
+@media (max-width: 600px) {
+  .mtx-ke__formats, .mtx-ke__seats { grid-template-columns: 1fr; }
+  .mtx-ke__actions .mtx-ke__btn, .mtx-ke__next .mtx-ke__btn { width: 100%; }
+  .mtx-ke__timeline li { grid-template-columns: 112px 1fr; gap: 10px; }
+  .mtx-ke__more li .mtx-ke__btn { width: 100%; }
+}
+@media (max-width: 420px) { .mtx-ke__trust { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .mtx-ke__bar, .mtx-ke .mtx-ke__btn { transition: none; } }
+
+</style>
+
+<section class="mtx-ke__hero" aria-labelledby="mtx-ke-h1">
+  <div class="mtx-ke__shell">
+    <span class="mtx-ke__kicker">Every Sunday evening &middot; Rajadamnern Stadium, Bangkok</span>
+    <h1 id="mtx-ke-h1">Kiatpetch Muay Thai Sundays</h1>
+    <p class="mtx-ke__herolead">Traditional Thai stadium Muay Thai, live in the middle of Bangkok.</p>
+    <ul class="mtx-ke__chips">
+      <li>Doors open<span>5:00 PM</span></li>
+      <li>First fight<span>6:00 PM</span></li>
+    </ul>
+    <div class="mtx-ke__actions">
+      <a class="mtx-ke__btn" id="mtx-ke-herobtn" href="#book-tickets">Book Kiatpetch Tickets</a>
+      <a class="mtx-ke__btn mtx-ke__btn--ghost" href="#upcoming">Explore Upcoming Events</a>
+    </div>
+  </div>
+</section>
+
+<section class="mtx-ke__upcoming" id="upcoming" data-up="loading" aria-labelledby="mtx-ke-h-up">
+  <div class="mtx-ke__shell">
+    <h2 id="mtx-ke-h-up">Upcoming Kiatpetch events</h2>
+    <div class="mtx-ke__next" id="mtx-ke-next" aria-live="polite"></div>
+    <ul class="mtx-ke__more" id="mtx-ke-more"></ul>
+    <p class="mtx-ke__upnote mtx-ke__fallback">Kiatpetch runs every Sunday evening. <a href="#book-tickets">Choose your Sunday in the booking section.</a></p>
+    <p class="mtx-ke__upnote">Seat classes and prices for each night appear when you choose your date.</p>
+  </div>
+</section>
+
+<section class="mtx-ke__booking" id="book-tickets" aria-labelledby="mtx-ke-h-book">
+  <div class="mtx-ke__shell">
+    <h2 id="mtx-ke-h-book">Choose your Sunday</h2>
+    <p class="mtx-ke__lead">Pick a date, then your seat class. Prices are shown for the night you choose.</p>
+    <div class="mtx-ke__panel">
+      <div class="muaytix-ticket-selector" data-series="kiatpetch"></div>
+      <ul class="mtx-ke__trust" aria-label="Booking with MuayTix">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span>Secure online payment</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM18 18h3v3h-3z"/></svg><span>QR tickets delivered by email</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg><span>International ticketing partner</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Customer support</span></li>
+      </ul>
+      <p class="mtx-ke__receipt"><strong>Your payment receipt is not your ticket.</strong> You get confirmation of your payment straight away. Your QR tickets are sent separately by email.</p>
+    </div>
+  </div>
+</section>
+
+<section class="mtx-ke__band mtx-ke__band--paper" id="about" aria-labelledby="mtx-ke-h-about">
+  <div class="mtx-ke__shell">
+    <span class="mtx-ke__kicker">Meet Kiatpetch</span>
+    <h2 id="mtx-ke-h-about">Sunday night at Rajadamnern</h2>
+    <p class="mtx-ke__text">Kiatpetch is the promotion behind the Sunday-night fight cards at Rajadamnern Stadium in Bangkok. Every Sunday, a full card of Thai bouts is fought in the stadium's ring, with the first fight at 6:00 PM.</p>
+    <p class="mtx-ke__text">It is Muay Thai as it is watched in Thailand, in a working stadium. You do not need to know the sport. Take your seat, follow the fights and enjoy the night.</p>
+  </div>
+</section>
+
+<section class="mtx-ke__band" id="formats" aria-labelledby="mtx-ke-h-formats">
+  <div class="mtx-ke__shell">
+    <span class="mtx-ke__kicker">The fights</span>
+    <h2 id="mtx-ke-h-formats">Two formats in one evening</h2>
+    <p class="mtx-ke__text">A Kiatpetch card includes both traditional five-round bouts and shorter three-round bouts.</p>
+    <div class="mtx-ke__formats">
+      <div class="mtx-ke__format"><span class="mtx-ke__big" aria-hidden="true">5</span><h3>Five-round bouts</h3><p>The traditional Muay Thai format. Five rounds give fighters time to settle, find their range and change their plan, so a fight can turn late.</p></div>
+      <div class="mtx-ke__format"><span class="mtx-ke__big" aria-hidden="true">3</span><h3>Three-round bouts</h3><p>A shorter contest. With fewer rounds, the action starts sooner and the result comes more quickly.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="mtx-ke__band mtx-ke__dark" id="atmosphere" aria-labelledby="mtx-ke-h-atmos">
+  <div class="mtx-ke__shell mtx-ke__split">
+    <div>
+      <span class="mtx-ke__kicker">The atmosphere</span>
+      <h2 id="mtx-ke-h-atmos">A real stadium fight night</h2>
+      <ul class="mtx-ke__points">
+        <li>Live traditional music plays during the fights.</li>
+        <li>A local crowd that knows the sport.</li>
+        <li>An air-conditioned stadium in the middle of Bangkok.</li>
+      </ul>
+    </div>
+    <figure class="mtx-ke__photo"><img src="https://static.tildacdn.com/tild6530-3266-4262-b265-633965366163/1000008588.jpg" alt="Crowd and atmosphere in the LEO Section on a fight night" width="1200" height="800" loading="lazy" decoding="async"></figure>
+  </div>
+</section>
+
+<section class="mtx-ke__band mtx-ke__band--paper" id="seating" aria-labelledby="mtx-ke-h-seats">
+  <div class="mtx-ke__shell">
+    <span class="mtx-ke__kicker">Seating</span>
+    <h2 id="mtx-ke-h-seats">Where you can sit</h2>
+    <p class="mtx-ke__text">Every seat class watches the same fights. The seat classes and prices for a night appear in the booking section when you choose your date.</p>
+    <ul class="mtx-ke__seats">
+      <li class="mtx-ke__seat"><span class="mtx-ke__sw" style="background:#00A651" aria-hidden="true"></span><div><strong>Ringside</strong><span>Sections 3 to 7. Closest to the ring.</span><a href="/rajadamnern-stadium-seating/ringside">Ringside guide</a></div></li>
+      <li class="mtx-ke__seat"><span class="mtx-ke__sw" style="background:#27AAE1" aria-hidden="true"></span><div><strong>Club Class</strong><span>Sections 8 and 9. Elevated view of the entire ring.</span><a href="/rajadamnern-stadium-seating/club-class">Club Class guide</a></div></li>
+      <li class="mtx-ke__seat"><span class="mtx-ke__sw" style="background:#FFF200" aria-hidden="true"></span><div><strong>LEO Section</strong><span>Section 10. Where the atmosphere lives.</span><a href="/rajadamnern-stadium-seating/leo-section">LEO Section guide</a></div></li>
+      <li class="mtx-ke__seat"><span class="mtx-ke__sw" style="background:#F7941E" aria-hidden="true"></span><div><strong>Third Class</strong><span>Section 11. 360 degree view of the action.</span><a href="/rajadamnern-stadium-seating">Third Class guide</a></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="mtx-ke__band" id="schedule" aria-labelledby="mtx-ke-h-sched">
+  <div class="mtx-ke__shell">
+    <span class="mtx-ke__kicker">Sunday evening</span>
+    <h2 id="mtx-ke-h-sched">How the evening runs</h2>
+    <ol class="mtx-ke__timeline">
+      <li><span class="mtx-ke__time">5:00 PM</span><div><strong>Doors open</strong><em>Gates open at Rajadamnern Stadium.</em></div></li>
+      <li><span class="mtx-ke__time">6:00 PM</span><div><strong>First fight</strong><em>The opening bout and first bell.</em></div></li>
+      <li><span class="mtx-ke__time">Around 10:00 PM</span><div><strong>Expected finish</strong><em>Approximate. The final bout ends the night.</em></div></li>
+    </ol>
+    <p class="mtx-ke__note">Timings may be subject to minor change on the night. You may enter at any time after the event has started, as the gates remain open throughout the evening, so late arrival is fine.</p>
+  </div>
+</section>
+
+<section class="mtx-ke__band mtx-ke__band--paper" id="stadium" aria-labelledby="mtx-ke-h-stadium">
+  <div class="mtx-ke__shell">
+    <span class="mtx-ke__kicker">The venue</span>
+    <h2 id="mtx-ke-h-stadium">Rajadamnern Stadium, Bangkok</h2>
+    <p class="mtx-ke__text">Bangkok's oldest Muay Thai stadium, running since 1945. It is on Ratchadamnoen Nok Road in central Bangkok and is air-conditioned.</p>
+    <p class="mtx-ke__links"><a href="https://www.google.com/maps/search/?api=1&query=Rajadamnern+Stadium+Bangkok" rel="noopener">Open in Google Maps</a><a href="/rajadamnern-stadium-seating">Seating guide</a><a href="/rajadamnern-stadium-tickets">All Rajadamnern Stadium tickets</a></p>
+  </div>
+</section>
+
+<section class="mtx-ke__band" id="faq" aria-labelledby="mtx-ke-h-faq">
+  <div class="mtx-ke__shell">
+    <h2 id="mtx-ke-h-faq">Questions</h2>
+    <div class="mtx-ke__faq">
+      <details><summary>What is Kiatpetch Muay Thai?</summary><p>Kiatpetch is the promotion behind the Sunday-night fight cards at Rajadamnern Stadium in Bangkok. Every Sunday evening there is a card of Muay Thai bouts, with both five-round and three-round contests.</p></details>
+      <details><summary>What makes Sunday night different?</summary><p>Sunday night puts five-round and three-round bouts on one card, with live traditional music and a local crowd. The first fight is at 6:00 PM.</p></details>
+      <details><summary>What time does the event start?</summary><p>Doors open at 5:00 PM and the first fight is at 6:00 PM. The night is expected to finish around 10:00 PM. These times are approximate and may change slightly on the night.</p></details>
+      <details><summary>Which seating category should I choose?</summary><p>Every seat class watches the same fights. Ringside is closest to the ring. Club Class and LEO Section are elevated, and LEO Section is popular with local supporters. Third Class is the upper tier.</p><p>The seat classes and prices for a night appear in the booking section when you choose your date. <a href="/rajadamnern-stadium-seating">See the seating guide</a>.</p></details>
+      <details><summary>How will I receive my tickets?</summary><p>Your QR tickets are sent by email to the address you book with. Your tickets will arrive within 24 hours. If you cannot find them, check your junk or spam folder.</p><p>Your payment receipt from Stripe confirms your payment. It is not your ticket.</p><p>Need help? <a href="https://wa.me/66922706095" rel="noopener">Message MuayTix on WhatsApp</a>.</p></details>
+      <details><summary>Do I need to print my tickets?</summary><p>No. Show the QR ticket on your phone to the stadium staff at the entrance and they will scan it. Charge your phone and find the ticket email before you leave for the stadium.</p></details>
+      <details><summary>Where is Rajadamnern Stadium?</summary><p>Rajadamnern Stadium is on Ratchadamnoen Nok Road in central Bangkok. <a href="https://www.google.com/maps/search/?api=1&query=Rajadamnern+Stadium+Bangkok" rel="noopener">Open in Google Maps</a>.</p></details>
+      <details><summary>Can I book tickets on the day?</summary><p>Yes. You can book until 30 minutes before the first fight, which is 5:30 PM Bangkok time, as long as tickets are still available.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="mtx-ke__cta" aria-labelledby="mtx-ke-h-cta">
+  <div class="mtx-ke__shell">
+    <h2 id="mtx-ke-h-cta">Your Sunday night in Bangkok</h2>
+    <a class="mtx-ke__btn mtx-ke__btn--white" href="#book-tickets">Book Kiatpetch Tickets</a>
+  </div>
+</section>
+
+<div class="mtx-ke__bar" id="mtx-ke-bar"><a class="mtx-ke__btn" href="#book-tickets">Book Kiatpetch Tickets</a></div>
+
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://muaytix.com/kiatpetch-muay-thai#page",
+   "url": "https://muaytix.com/kiatpetch-muay-thai",
+   "name": "Kiatpetch Muay Thai Bangkok | Sunday Night Tickets",
+   "description": "Experience Kiatpetch Muay Thai every Sunday at Rajadamnern Stadium, Bangkok. Explore seating options, upcoming fight nights and book tickets with MuayTix.",
+   "image": "https://static.tildacdn.com/tild6364-3165-4631-a135-656136313164/1000007575.jpg",
+   "inLanguage": "en-GB"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "MuayTix",
+     "item": "https://muaytix.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Kiatpetch Muay Thai Sundays",
+     "item": "https://muaytix.com/kiatpetch-muay-thai"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What is Kiatpetch Muay Thai?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Kiatpetch is the promotion behind the Sunday-night fight cards at Rajadamnern Stadium in Bangkok. Every Sunday evening there is a card of Muay Thai bouts, with both five-round and three-round contests."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What makes Sunday night different?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Sunday night puts five-round and three-round bouts on one card, with live traditional music and a local crowd. The first fight is at 6:00 PM."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What time does the event start?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Doors open at 5:00 PM and the first fight is at 6:00 PM. The night is expected to finish around 10:00 PM. These times are approximate and may change slightly on the night."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which seating category should I choose?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Every seat class watches the same fights. Ringside is closest to the ring. Club Class and LEO Section are elevated, and LEO Section is popular with local supporters. Third Class is the upper tier. The seat classes and prices for a night appear in the booking section when you choose your date. See the seating guide."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How will I receive my tickets?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Your QR tickets are sent by email to the address you book with. Your tickets will arrive within 24 hours. If you cannot find them, check your junk or spam folder. Your payment receipt from Stripe confirms your payment. It is not your ticket. Need help? Message MuayTix on WhatsApp."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do I need to print my tickets?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Show the QR ticket on your phone to the stadium staff at the entrance and they will scan it. Charge your phone and find the ticket email before you leave for the stadium."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Where is Rajadamnern Stadium?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Rajadamnern Stadium is on Ratchadamnoen Nok Road in central Bangkok. Open in Google Maps."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I book tickets on the day?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. You can book until 30 minutes before the first fight, which is 5:30 PM Bangkok time, as long as tickets are still available."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script>
+
+(function () {
+  var CFG = {"api":"https://jlwopomkqeawrxlapwpc.supabase.co/functions/v1/availability","series":"kiatpetch","seriesPath":"/kiatpetch-muay-thai","pages":["2026-12-27"],"venue":"Rajadamnern Stadium","defaultStart":"18:00"};
+  var root = document.getElementById('mtx-ke');
+  if (!root) return;
+
+  function two(n) { return (n < 10 ? '0' : '') + n; }
+  function bangkokToday() {
+    var now = new Date();
+    var b = new Date(now.getTime() + now.getTimezoneOffset() * 60000 + 7 * 3600000);
+    return b.getFullYear() + '-' + two(b.getMonth() + 1) + '-' + two(b.getDate());
+  }
+  function plusDays(iso, n) {
+    var d = new Date(iso + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n);
+    return d.getUTCFullYear() + '-' + two(d.getUTCMonth() + 1) + '-' + two(d.getUTCDate());
+  }
+  function clock(hhmm) {
+    var p = String(hhmm || CFG.defaultStart).split(':'), h = parseInt(p[0], 10), m = parseInt(p[1] || '0', 10);
+    return (h % 12 === 0 ? 12 : h % 12) + ':' + two(m) + (h < 12 ? ' AM' : ' PM');
+  }
+  function say(iso, opts) { return new Intl.DateTimeFormat('en-GB', Object.assign({ timeZone: 'UTC' }, opts)).format(new Date(iso + 'T12:00:00Z')); }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
+
+  
+  function isOver(n) {
+    var start = Date.parse(n.date + 'T' + String(n.startTime || CFG.defaultStart) + ':00+07:00');
+    return isNaN(start) ? false : Date.now() >= start + 6 * 3600000;
+  }
+  function target(n) {
+    return CFG.pages.indexOf(n.date) !== -1
+      ? { href: CFG.seriesPath + '/' + n.date, label: 'See ' + say(n.date, { weekday: 'long' }) + ' tickets' }
+      : { href: '#book-tickets', label: 'Choose seats' };
+  }
+
+  var section = document.getElementById('upcoming');
+  var today = bangkokToday();
+  fetch(CFG.api, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+                   body: JSON.stringify({ action: 'events', from: today, to: plusDays(today, 400) }) })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (d) {
+      if (!d || !d.events || !section) return;
+      var nights = d.events.filter(function (n) { return n.series === CFG.series && !isOver(n); })
+        .sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; });
+      if (!nights.length) return;
+
+      var first = nights[0], t = target(first), box = document.getElementById('mtx-ke-next');
+      var left = el('div');
+      left.appendChild(el('span', 'mtx-ke__nextk', 'Next event'));
+      left.appendChild(el('strong', '', say(first.date, { weekday: 'long', day: 'numeric', month: 'long' })));
+      left.appendChild(el('span', 'mtx-ke__nextsub', CFG.venue + '. First fight ' + clock(first.startTime) + '.'));
+      var a = el('a', 'mtx-ke__btn mtx-ke__btn--white', t.label); a.href = t.href;
+      box.textContent = ''; box.appendChild(left); box.appendChild(a);
+
+      var list = document.getElementById('mtx-ke-more'); list.textContent = '';
+      nights.slice(1, 4).forEach(function (n) {
+        var tt = target(n), li = el('li'), info = el('div');
+        info.appendChild(el('strong', '', say(n.date, { weekday: 'long', day: 'numeric', month: 'long' })));
+        info.appendChild(el('span', '', 'First fight ' + clock(n.startTime)));
+        var b = el('a', 'mtx-ke__btn mtx-ke__btn--small', tt.label); b.href = tt.href;
+        li.appendChild(info); li.appendChild(b); list.appendChild(li);
+      });
+      if (nights.length > 1) list.className += ' has-rows';
+      section.setAttribute('data-up', 'ok');
+    })
+    .catch(function () {});
+
+  
+  var bar = document.getElementById('mtx-ke-bar'), hero = document.getElementById('mtx-ke-herobtn'), book = document.getElementById('book-tickets');
+  if (bar && 'IntersectionObserver' in window) {
+    var seen = { hero: true, book: false };
+    var update = function () { bar.classList.toggle('is-on', !seen.hero && !seen.book); };
+    [[hero, 'hero'], [book, 'book']].forEach(function (p) {
+      if (!p[0]) { seen[p[1]] = false; return; }
+      new IntersectionObserver(function (e) { seen[p[1]] = e[0].isIntersecting; update(); }).observe(p[0]);
+    });
+  }
+})();
+
+</script>
+</div>
