@@ -215,18 +215,27 @@ also ships everything else in `widget.js` that was not in the last header Jason 
 pasting (10 October)**: at least the one-currency sentence built 28 November. Which header
 is live now is not known from here.
 
-### Kiatpetch Sunday 27 December page (built 25 December 2026, NOT yet pasted)
+### Kiatpetch: main page and Sunday 27 December page (built 25 December 2026, NOT yet pasted)
 
-`pages/kiatpetch-dated/`, a day-dated, last-minute sales page built from Jason's own brief (he said not to adapt an old
-page, so it is new). Address `/kiatpetch-muay-thai/2026-12-27`. **Everything that changes night to night is in
-`event.json`**; `gen.mjs` writes the paste file, the Tilda settings text and a small banner block for the permanent
-Kiatpetch page; `verify.mjs` proves it (61 checks, real browser, clock frozen). The widget is mounted locked to the
-night (`data-event-id`, no calendar). Prices and availability are never typed in: the widget reads them, and one live
-"Third Class from" line and the structured-data Offers come from the same `availability` answer. The page switches
-itself to closed at the cutoff (17:30 Bangkok) and to finished six hours after the start. It makes **no
-"pre-purchased" claim**, because only RWS Saturdays are pre-bought. The permanent Kiatpetch page's source is not in the
-repo, so its hard-coded labels are not yet changed. Open questions are in `CHECKLIST-AND-QUESTIONS.txt`.
-`create-checkout` v21 already accepts `/kiatpetch-muay-thai/YYYY-MM-DD` (read back 25 December).
+**Two pages, a pattern for every event (Jason, 25 December 2026): an evergreen main page that stays all year, and a
+day-dated page for each night.** The rollout starts with Kiatpetch.
+
+- **Day-dated page, `pages/kiatpetch-dated/`**, built from Jason's own brief (he said not to adapt an old page, so it is
+  new). Address `/kiatpetch-muay-thai/2026-12-27`. **Everything that changes night to night is in `event.json`**;
+  `gen.mjs` writes the paste file and the Tilda settings text; `verify.mjs` proves it (61 checks, real browser, clock
+  frozen). The widget is locked to the night (`data-event-id`, no calendar). Prices and availability are never typed in:
+  the widget reads them, and one live "Third Class from" line and the structured-data Offers come from the same
+  `availability` answer. It switches itself to closed at the cutoff (17:30 Bangkok) and to finished six hours after the
+  start. It makes **no "pre-purchased" claim**, because only RWS Saturdays are pre-bought.
+- **Main page, `pages/kiatpetch-hub/`.** `live-source-2026-12-25.html` is the live page exactly as Jason pasted it;
+  `gen.mjs` applies only the brief's essential changes (each edit asserts it matched once): the four hard-coded "On sale" /
+  "Not on sale" labels removed (they stated availability for no date and contradicted the real night), Third Class given its
+  database strapline in place of "Not currently on sale", and a blue "Next Kiatpetch night" band under the top section that
+  links to the dated page and hides itself six hours after that night starts (it reads `../kiatpetch-dated/event.json`).
+  `verify.mjs` (17 checks) also proves every other word on the page is unchanged. The page's own wording "unassigned
+  seating" on the LEO card (Jason's copy) is left as it was.
+- **The next dated page:** change `event.json`, run both `gen.mjs`. Open items are in `CHECKLIST-AND-QUESTIONS.txt`.
+  `create-checkout` v21 already accepts `/kiatpetch-muay-thai/YYYY-MM-DD` (read back 25 December).
 
 ### Fonts
 

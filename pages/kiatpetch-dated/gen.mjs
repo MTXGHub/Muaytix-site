@@ -219,35 +219,4 @@ H1
 Already in the block, exactly one. Do not add another in Tilda.
 `);
 
-/* ---- Permanent page: one small block, nothing else changed ---- */
-const nextBlock = `<div class="mtx-kdn" id="mtx-kdn" hidden>
-<style>
-.mtx-kdn, .mtx-kdn * { box-sizing: border-box; }
-.mtx-kdn { font-family: "Barlow", "Helvetica Neue", Helvetica, Arial, sans-serif; background: #0b0b0d; color: #fff; padding: 18px 0; }
-.mtx-kdn[hidden] { display: none !important; }
-.mtx-kdn__in { width: min(100% - 32px, 1080px); margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; }
-.mtx-kdn p { margin: 0; font-size: 18px; font-weight: 600; color: #fff; }
-.mtx-kdn p strong { font-family: "Barlow Condensed", "Arial Narrow", sans-serif; font-weight: 800; font-size: 22px; text-transform: uppercase; letter-spacing: .02em; }
-.mtx-kdn a { display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; background: #1f5bff; color: #fff; text-decoration: none;
-  font-family: "Barlow Condensed", "Arial Narrow", sans-serif; font-weight: 800; font-size: 17px; letter-spacing: .07em; text-transform: uppercase; }
-.mtx-kdn a:hover { background: #1545cf; color: #fff; }
-</style>
-<div class="mtx-kdn__in">
-  <p><strong>Next ${E.seriesName} night</strong><br>${E.dateLong} at ${E.venue}</p>
-  <a href="${E.path}">See ${E.dayName} tickets</a>
-</div>
-<script>
-/* Shows until the night is over, then hides itself, so it never points at a finished night. */
-(function () {
-  var el = document.getElementById('mtx-kdn');
-  if (!el) return;
-  var over = Date.parse('${E.startLocalISO}') + 6 * 3600000;
-  if (!isNaN(over) && Date.now() < over) el.hidden = false;
-})();
-</script>
-</div>
-`;
-writeFileSync('kiatpetch-PERMANENT-PAGE-next-night-block-PASTE-INTO-TILDA.html', nextBlock);
-
 console.log('page ', (live.length / 1024).toFixed(1), 'KB');
-console.log('block', (nextBlock.length / 1024).toFixed(1), 'KB');

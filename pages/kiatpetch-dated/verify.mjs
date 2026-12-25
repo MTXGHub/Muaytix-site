@@ -173,7 +173,7 @@ for (const w of [1440, 1280, 860, 620, 390]) {
 }
 
 /* ---- F. house rules on the file itself ---- */
-const all = html + readFileSync('TILDA-PAGE-SETTINGS-27-dec.txt', 'utf8') + readFileSync('kiatpetch-PERMANENT-PAGE-next-night-block-PASTE-INTO-TILDA.html', 'utf8');
+const all = html + readFileSync('TILDA-PAGE-SETTINGS-27-dec.txt', 'utf8');
 const visible = all.replace(/<style>[\s\S]*?<\/style>/g, '').replace(/<script[\s\S]*?<\/script>/g, '');
 for (const [name, re] of [
   ['no em dash', /\u2014/], ['no "Limited"', /\blimited\b/i], ['no "Sold out"', /sold out/i], ['no "book your seat"', /book your seats?/i],

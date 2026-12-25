@@ -6,8 +6,8 @@ Address: /kiatpetch-muay-thai/2026-12-27
 WHAT IS IN THIS FOLDER (all generated, do not edit the paste files by hand)
   kiatpetch-27-DEC-PASTE-INTO-TILDA.html      the page. One HTML block (Tilda T123).
   TILDA-PAGE-SETTINGS-27-dec.txt              title, description, social text, canonical.
-  kiatpetch-PERMANENT-PAGE-next-night-block-PASTE-INTO-TILDA.html
-                                              small banner for the permanent Kiatpetch page.
+  ../kiatpetch-hub/kiatpetch-HUB-PASTE-INTO-TILDA.html
+                                              the main Kiatpetch page (the one that stays all year), amended.
   event.json                                  everything that changes night to night.
 
 PUBLISHING CHECKLIST
@@ -19,7 +19,9 @@ PUBLISHING CHECKLIST
      (It is fixed to the screen; Tilda wrappers are the one thing I could not test.)
   6. Make one test booking as far as the Stripe page, then press Stripe's back arrow. It should land on this page,
      not /payment-failed. (The live checkout already accepts this address: read back, create-checkout v21.)
-  7. Add the "next night" block to the permanent Kiatpetch page, above the booking. It hides itself after Sunday.
+  7. Replace the main Kiatpetch page's HTML block with ../kiatpetch-hub/kiatpetch-HUB-PASTE-INTO-TILDA.html.
+     It adds a blue "Next Kiatpetch night" band under the top section and removes the four "On sale" labels.
+     The band hides itself six hours after Sunday starts.
   8. After 5:30 PM Bangkok on Sunday the page switches itself to "Booking for this night has closed".
 
 WHAT I PROVED (61 checks, real browser, clock frozen, availability answer faked)
@@ -39,7 +41,6 @@ THINGS I LEFT OUT OR CHANGED FROM THE BRIEF, AND WHY
 ANSWERED BY JASON, 25 DECEMBER 2026
   1. Delivery line: stays exactly as it is (the 24 hours wording was settled before; not to be reopened).
   3. Live music: confirmed, it is right.
-  Still open: 5 (permanent page), and only if he wants it.
 
 PLEASE CONFIRM
   1. DELIVERY LINE. The page says "Your tickets will arrive within 24 hours." (the same line as the thank-you page).
@@ -50,9 +51,7 @@ PLEASE CONFIRM
   3. LIVE MUSIC. "Live traditional music plays during the fights" comes from your brief. I could not check it
      anywhere else in the project.
   4. DOORS 5:00 PM comes from your brief. First fight 6:00 PM is confirmed in the database (18:00 Bangkok).
-  5. PERMANENT KIATPETCH PAGE. Its source is not in the project, so I cannot remove its hard-coded availability
-     labels or reword its seating text. Paste me its live text and I will make only those changes. The banner
-     block is ready now.
+  5. (Done 25 December: Jason pasted the main page; the amended version is in ../kiatpetch-hub/.)
   6. SOCIAL IMAGE. I used the stadium photo already on the site. Give me a different one if you want it.
   7. WIDGET HEADER. I do not know whether the header with the "bookable classes first" order is pasted. With only
      Third Class on sale, the page works either way, but the old header shows the sold-out classes at full size.
