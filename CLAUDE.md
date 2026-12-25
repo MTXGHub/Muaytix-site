@@ -932,6 +932,7 @@ the stadium, not copy. They can be used on any page.
   the stadium) and takes pressure off. A timed promise ("in the next hour") is one the team cannot always keep.
   Same-day guests may still worry; he knows and has accepted it. He is close to pulling out of the last-minute
   market because of the WhatsApp load it causes. Do not add dispatch times unless he asks.
+- **Live traditional music plays during the fights (Jason, 25 December 2026, confirmed).** Usable on any page. Also on 25 December he said the "Your tickets will arrive within 24 hours" line stays on every page as it is, including same-day pages, and he does not want it reopened.
 - **Face value.** No markups and no booking fees.
 - **Every RWS card has seven bouts.** Do not ask how many fights there are, and
   do not name or count fights on an event page unless he asks for it. Guests do
