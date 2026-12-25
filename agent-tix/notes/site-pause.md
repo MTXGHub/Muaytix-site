@@ -238,3 +238,6 @@ Read first: Club Class open, 25 total, 2 sold. Set manual_status = fully_booked,
 
 ## 24 Dec 2026, afternoon UK: Sun 3 Jan 2027 Kiatpetch, LEO closed; Third Class already open
 Jason: close LEO as Fully booked, open Third Class. Read first: Third Class already released and Available (50 total, 0 sold, working number), so no write; LEO open (25, 0 sold), set manual_status = fully_booked. Read back: Club Class Fully booked (2 sold), LEO Fully booked, Ringside Booking closed, Third Class Available. Not checked on the live site.
+
+## 25 Dec 2026, 17:20 Bangkok (10:20 UK): Third Class closed for tonight (Knockout Fri 25 Dec)
+Jason asked for Third Class to be closed as Fully booked for today. Read first: open, 50 total, 1 sold. Set manual_status = fully_booked. Read back: all four classes tonight Fully booked (Ringside 0 sold, Club Class 0, LEO 0, Third Class 1). Not checked on the live site.
