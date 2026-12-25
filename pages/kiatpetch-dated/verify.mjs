@@ -176,7 +176,7 @@ for (const w of [1440, 1280, 860, 620, 390]) {
 const all = html + readFileSync('TILDA-PAGE-SETTINGS-27-dec.txt', 'utf8');
 const visible = all.replace(/<style>[\s\S]*?<\/style>/g, '').replace(/<script[\s\S]*?<\/script>/g, '');
 for (const [name, re] of [
-  ['no em dash', /\u2014/], ['no "Limited"', /\blimited\b/i], ['no "Sold out"', /sold out/i], ['no "book your seat"', /book your seats?/i],
+  ['no em dash', /\u2014/], ['no "choose seats" (guests cannot choose their seats)', /choose (your |the )?seats?\b(?! class)|select (your )?seats?\b(?! class)/i], ['no "Limited"', /\blimited\b/i], ['no "Sold out"', /sold out/i], ['no "book your seat"', /book your seats?/i],
   ['no assigned/unassigned', /assigned/i], ['no scarcity words', /selling fast|hurry|only \d+ left|% booked|last chance|countdown/i],
   ['no "pre-booked", "pre-purchased" or "guaranteed"', /pre-?booked|pre-?purchased|guarantee/i],
   ['no best-seats allocation promise', /best available seat|allocated/i], ['no alcohol brand', /singha|chang beer|leo beer/i],

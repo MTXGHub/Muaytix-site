@@ -84,7 +84,7 @@ const nextText = (page) => page.evaluate(() => document.getElementById('mtx-ke-n
   r = await load(390, '2026-12-27T17:01:00Z');   // 00:01 Bangkok, over
   const after = await nextText(r.page);
   check('after midnight: 27 December has disappeared and 3 January is next', !/27 December/.test(after) && /Sunday 3 January/.test(after), after);
-  check('3 January has no page yet, so its button goes to the selector', (await r.page.locator('#mtx-ke-next a').getAttribute('href')) === '#book-tickets' && /Choose seats/.test(after)); await r.ctx.close();
+  check('3 January has no page yet, so its button goes to the selector', (await r.page.locator('#mtx-ke-next a').getAttribute('href')) === '#book-tickets' && /Book tickets/.test(after)); await r.ctx.close();
   r = await load(390, '2027-02-10T05:00:00Z');
   check('February 2027: works with no HTML change (next is 14 February)', /Sunday 14 February/.test(await nextText(r.page))); await r.ctx.close();
   r = await load(390, '2027-03-30T05:00:00Z', 'ok');
@@ -138,7 +138,7 @@ check('CSS isolation: every selector is under .mtx-ke', loose.length === 0, loos
 check('no !important anywhere', !/!important/.test(css));
 check('no unused fight-card or fixed-date styles carried over', !/bout|__vs|__fixed|__pill/.test(css));
 const visible = html.replace(/<style>[\s\S]*?<\/style>/g, '').replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, ' ');
-for (const [name, re] of [['no em dash', /\u2014/], ['no "Limited"', /\blimited\b/i], ['no "Sold out"', /sold out/i], ['no hard-coded availability labels', /\bon sale\b|not on sale|now selling/i],
+for (const [name, re] of [['no em dash', /\u2014/], ['no "choose seats" (guests cannot choose their seats)', /choose (your |the )?seats?\b(?! class)|select (your )?seats?\b(?! class)/i], ['no "Limited"', /\blimited\b/i], ['no "Sold out"', /sold out/i], ['no hard-coded availability labels', /\bon sale\b|not on sale|now selling/i],
   ['no assigned/unassigned', /assigned/i], ['no scarcity wording', /selling fast|hurry|only \d+ left|last chance|% booked/i], ['no pre-booked or guarantee claims', /pre-?booked|pre-?purchased|guarantee/i],
   ['no best-seats allocation promise', /best available seat|allocated/i], ['no unproven interval, Dome or main-card times', /interval|dome|main card|8:00 pm|8:10|8:15/i],
   ['no promoter claims I could not prove', /largest|longest-established|sarama|KP Sunday|TKO/i], ['no prices typed in', /[£$€]\s?\d/],

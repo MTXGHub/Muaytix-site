@@ -31,7 +31,7 @@
   function target(n) {
     return CFG.pages.indexOf(n.date) !== -1
       ? { href: CFG.seriesPath + '/' + n.date, label: 'See ' + say(n.date, { weekday: 'long' }) + ' tickets' }
-      : { href: '#book-tickets', label: 'Choose seats' };
+      : { href: '#book-tickets', label: 'Book tickets' };
   }
 
   var section = document.getElementById('upcoming');

@@ -40,7 +40,7 @@ const faq = [
   ['What time should I arrive?',
    [`Doors open at ${E.doorsLabel} and the first fight is at ${E.bellLabel}. You can arrive from ${E.doorsLabel}.`]],
   ['How does seating work?',
-   [`You choose your seat class and the number of tickets when you book. The seat classes on sale for ${E.dayName} are shown in the booking section above.`]],
+   [`You book tickets in the seat class you want. The seat classes on sale for ${E.dayName} are shown in the booking section above.`]],
   ['Can I book tickets on the day?',
    [`Yes. You can book until ${E.cutoffMinutes} minutes before the first fight, which is ${E.cutoffLabel} Bangkok time on ${E.dateLong}, as long as tickets are still available.`]],
 ];
