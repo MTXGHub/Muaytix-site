@@ -1,3 +1,4 @@
 
 # Booking exports — customer transaction data, kept out of the repo
 agent-tix/exports/
+.claude/settings.local.json
