@@ -211,3 +211,6 @@ Jason: 10 Third Class left; pause the sale and put the 10 back on sale at midday
 
 ## 24 Dec 2026, ~00:20 UK: RWS Sat 26 Dec Third Class reopened now (instead of 12:00 UK)
 Jason: open Third Class this morning. Read first: Fully booked by hand (paused 23 Dec 22:15 UK), 82 total, 72 sold, 10 left. manual_status cleared. Numbers untouched: 82 / 72 / 10 left, open (shows the number below 5 only). The 12:00 UK reopen timer `reopen-third-rws-26dec-1200uk-24dec` (jobid 92) was removed (read back: 0 left in cron.job) and the 12:05 chat read-back deleted. Ringside 2/2, LEO 12/12 sold, Club Class closed. Not checked on the live site.
+
+## 28 Dec 2026: RWS Sat 2 Jan 2027, Third Class, 10 more on sale
+Jason: put 10 Third Class tickets on sale for this night. Read first: total 10, sold 10, left 0 (the earlier 10 from 23 Dec were all sold). Set total 10 -> 20 so exactly 10 are left to sell (sold 10, left 10), open. Read back: Third Class 20 / 10 sold / 10 left, Available at GBP 30 (all Third Class 28 Dec to 3 Jan set to GBP 30 the same day). Ringside, Club Class and LEO unchanged: Fully booked, 25 / 25 / 25 working numbers, none held.
