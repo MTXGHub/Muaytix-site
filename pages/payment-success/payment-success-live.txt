@@ -81,4 +81,41 @@
 
   </div>
 
+<script>
+(function () {
+  var PIXEL = '2186013235312763';
+  var API = 'https://jlwopomkqeawrxlapwpc.supabase.co/functions/v1/stripe-session-attribution';
+  var sid = '';
+  try { sid = new URLSearchParams(window.location.search).get('session_id') || ''; } catch (e) { return; }
+  if (!/^cs_(test_|live_)?[A-Za-z0-9]+$/.test(sid)) return;
+
+  function already(id) { try { return window.localStorage.getItem('mtx_fb_purchase_' + id) === '1'; } catch (e) { return false; } }
+  function remember(id) { try { window.localStorage.setItem('mtx_fb_purchase_' + id, '1'); } catch (e) {} }
+
+  function whenPixel(go) {
+    var tries = 0;
+    (function look() {
+      if (typeof window.fbq === 'function') return go();
+      if (++tries < 40) window.setTimeout(look, 250);
+    })();
+  }
+
+  fetch(API + '?session_id=' + encodeURIComponent(sid), { method: 'GET', cache: 'no-store' })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (d) {
+      if (!d || d.paid !== true || d.refunded === true) return;
+      if (!d.reservation_id || !(d.value > 0) || !d.currency) return;
+      if (already(d.reservation_id)) return;
+      whenPixel(function () {
+        if (already(d.reservation_id)) return;
+        window.fbq('trackSingle', PIXEL, 'Purchase',
+          { value: d.value, currency: d.currency, content_ids: [d.reservation_id], content_type: 'product' },
+          { eventID: d.reservation_id });
+        remember(d.reservation_id);
+      });
+    })
+    .catch(function () {});
+})();
+</script>
+
 </div>

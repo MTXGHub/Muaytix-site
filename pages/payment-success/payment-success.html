@@ -86,4 +86,48 @@
 
   </div>
 
+<!-- Meta pixel Purchase event (Jason, 30 December 2026). Fires once, only after Stripe has confirmed a paid MuayTix
+     booking that has not been refunded. It never fires on page load alone: the page asks the booking system
+     (stripe-session-attribution) about the Stripe session in the address, and sends nothing unless the answer is
+     paid and not refunded. The pixel itself (the PageView code) is the site's own and is not loaded here. -->
+<script>
+(function () {
+  var PIXEL = '2186013235312763';
+  var API = 'https://jlwopomkqeawrxlapwpc.supabase.co/functions/v1/stripe-session-attribution';
+  var sid = '';
+  try { sid = new URLSearchParams(window.location.search).get('session_id') || ''; } catch (e) { return; }
+  /* A real Stripe session id, or nothing. Without one, nothing is asked and nothing is sent. */
+  if (!/^cs_(test_|live_)?[A-Za-z0-9]+$/.test(sid)) return;
+
+  function already(id) { try { return window.localStorage.getItem('mtx_fb_purchase_' + id) === '1'; } catch (e) { return false; } }
+  function remember(id) { try { window.localStorage.setItem('mtx_fb_purchase_' + id, '1'); } catch (e) {} }
+
+  /* The site's pixel code may still be loading when this runs. Wait for it, up to ten seconds, then give up quietly. */
+  function whenPixel(go) {
+    var tries = 0;
+    (function look() {
+      if (typeof window.fbq === 'function') return go();
+      if (++tries < 40) window.setTimeout(look, 250);
+    })();
+  }
+
+  fetch(API + '?session_id=' + encodeURIComponent(sid), { method: 'GET', cache: 'no-store' })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (d) {
+      /* Paid, not refunded, with an id and an amount. Anything else (failed, pending, refunded, unknown): nothing is sent. */
+      if (!d || d.paid !== true || d.refunded === true) return;
+      if (!d.reservation_id || !(d.value > 0) || !d.currency) return;
+      if (already(d.reservation_id)) return;
+      whenPixel(function () {
+        if (already(d.reservation_id)) return;
+        window.fbq('trackSingle', PIXEL, 'Purchase',
+          { value: d.value, currency: d.currency, content_ids: [d.reservation_id], content_type: 'product' },
+          { eventID: d.reservation_id });
+        remember(d.reservation_id);
+      });
+    })
+    .catch(function () {});
+})();
+</script>
+
 </div>
