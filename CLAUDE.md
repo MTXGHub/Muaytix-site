@@ -261,16 +261,21 @@ fields, `reservation_id` and `refunded` (deployed as v5 on 30 December, read bac
 (18) and `pages/payment-success/verify-pixel.mjs` (19, real browser, fake pixel). **Not proven: that Meta accepts it.** That
 needs one real booking with Events Manager, Test Events open. Not built: a server-side (Conversions API) event.
 
-### Third Class late-booking ladder (built and LIVE 31 December 2026, Jason)
+### Late-booking price ladder, every seat class (built and LIVE 31 December 2026, Jason)
 
-From five days before a night, Third Class rises 1 pound a day: ordinary nights 25 up to 30 on the night, RWS Saturdays
-30 up to 35 on the night. `public.apply_third_class_ladder(p_dry)` (migration `0061_third_class_ladder.sql`, applied and
-read back) writes each night's GBP price as its own override; the pg_cron job `third-class-ladder-daily` (00:00 UTC, job
-103) runs it every day. `apply_third_class_ladder(true)` only reports what it would set. It **overwrites a hand-set price
-on a night inside its five days** (Jason's design); further out, prices are whatever was set (ordinary 25, Saturdays 30).
-To stop it: `select cron.unschedule('third-class-ladder-daily');` (prices already written stay). In British summer time
-the step falls at 1 am UK (28 March 2027 is the first clock change). First run 31 December 04:27 UK: Fri 1 Jan 29,
-Sat 2 Jan 33, Sun 3 Jan 27, Mon 4 Jan 26. The 31 December hand ladder (jobs 97 to 99) is history.
+From five days before a night, each class's GBP price rises 1 pound a day (Jason: "the commission rates are the same"), so
+on the night it is 5 pounds above its pre-ladder price: Third Class ordinary 25 to 30, RWS Saturdays 30 to 35; Club Class
+42 to 47; and so on. `public.apply_price_ladder(p_dry)` (migrations `0061` then `0062_price_ladder_all_classes.sql`, applied
+and read back) remembers each night's pre-ladder price in `price_ladder_base` and writes the day's price as the night's own
+GBP override. pg_cron job `price-ladder-daily` (00:00 UTC, job 104) runs it; `apply_price_ladder(true)` only reports what it
+would set. `apply_third_class_ladder` is now a wrapper for it. It **overwrites a hand-set price on a night inside its five
+days** (Jason's design); further out, prices are whatever was set. To stop it: `select cron.unschedule('price-ladder-daily');`
+(prices already written stay). In British summer time the step falls at 1 am UK (first clock change 28 March 2027). First run
+31 December ~04:30 UK changed 12 prices (Fri 1 Jan to Mon 4 Jan, Ringside, Club, LEO); Thu 31 Dec was left alone on purpose
+(already hand-set). **The Club Class offer for a fully booked LEO (1,650 baht, GBP 37) no longer fits: the code only gives it
+within 10 per cent of the night's Club price (up to about GBP 41), and nights are now at 42 and above. Jason, 31 December 2026:
+"I don't want the offer price going on. We've not got enough margin in the new rates for offers." Do not rebuild it for the
+new prices and do not switch it back on.** The 31 December hand ladder (jobs 97 to 99) and job 103 are history.
 
 ### Fonts
 
