@@ -261,6 +261,17 @@ fields, `reservation_id` and `refunded` (deployed as v5 on 30 December, read bac
 (18) and `pages/payment-success/verify-pixel.mjs` (19, real browser, fake pixel). **Not proven: that Meta accepts it.** That
 needs one real booking with Events Manager, Test Events open. Not built: a server-side (Conversions API) event.
 
+### Third Class late-booking ladder (built and LIVE 31 December 2026, Jason)
+
+From five days before a night, Third Class rises 1 pound a day: ordinary nights 25 up to 30 on the night, RWS Saturdays
+30 up to 35 on the night. `public.apply_third_class_ladder(p_dry)` (migration `0061_third_class_ladder.sql`, applied and
+read back) writes each night's GBP price as its own override; the pg_cron job `third-class-ladder-daily` (00:00 UTC, job
+103) runs it every day. `apply_third_class_ladder(true)` only reports what it would set. It **overwrites a hand-set price
+on a night inside its five days** (Jason's design); further out, prices are whatever was set (ordinary 25, Saturdays 30).
+To stop it: `select cron.unschedule('third-class-ladder-daily');` (prices already written stay). In British summer time
+the step falls at 1 am UK (28 March 2027 is the first clock change). First run 31 December 04:27 UK: Fri 1 Jan 29,
+Sat 2 Jan 33, Sun 3 Jan 27, Mon 4 Jan 26. The 31 December hand ladder (jobs 97 to 99) is history.
+
 ### Fonts
 
 **Barlow** for body, **Barlow Condensed** for headings and buttons. No page loads
