@@ -799,7 +799,7 @@ tileHead(t,cur,unit)+
 function pickButton(t){
 var meta=statusMeta(t.status,t.seatsLeft);
 var cur=state.cur||guessCurrency(t.prices);
-var unit=cur?priceFor(t,cur):null;
+var unit=(cur&&t.status!=="fully_booked")?priceFor(t,cur):null;
 var photos=(meta.live||t.status==="closed")?goodPhotos(t):[];
 if(photos.length>0)return meta.live?seatCard(t,meta,cur,unit,photos):closedCard(t,meta,cur,unit,photos);
 var offered=!meta.live&&offerFor(t);

@@ -1233,7 +1233,8 @@ function mount(root, opts) {
     // booked, "only 3 left" included because it still can be; red only once it
     // cannot, so the two are never confused.
     var cur  = state.cur || guessCurrency(t.prices);
-    var unit = cur ? priceFor(t, cur) : null;
+    // No price on a fully booked class (Jason, 31 December 2026): there is nothing to buy.
+    var unit = (cur && t.status !== "fully_booked") ? priceFor(t, cur) : null;
     // Photos go with a class that is sold out or past its booking time, and stay
     // with one that is merely not open yet (Third Class), so it can be seen.
     var photos = (meta.live || t.status === "closed") ? goodPhotos(t) : [];
