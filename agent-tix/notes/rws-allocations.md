@@ -214,3 +214,6 @@ Jason: open Third Class this morning. Read first: Fully booked by hand (paused 2
 
 ## 28 Dec 2026: RWS Sat 2 Jan 2027, Third Class, 10 more on sale
 Jason: put 10 Third Class tickets on sale for this night. Read first: total 10, sold 10, left 0 (the earlier 10 from 23 Dec were all sold). Set total 10 -> 20 so exactly 10 are left to sell (sold 10, left 10), open. Read back: Third Class 20 / 10 sold / 10 left, Available at GBP 30 (all Third Class 28 Dec to 3 Jan set to GBP 30 the same day). Ringside, Club Class and LEO unchanged: Fully booked, 25 / 25 / 25 working numbers, none held.
+
+## 31 Dec 2026: RWS Sat 9 Jan 2027, Third Class, real count 5, system left at 50 on his instruction
+Jason: a guest (5 Third Class, paid Sat 9 Jan at 28 GBP) booked the wrong night; he swapped her to Sun 3 Jan from stock held for that night, so the booking record and the sold counts moved to Sun 3 Jan (Sat 9 Jan sold 5 -> 0, Sun 3 Jan sold 1 -> 6 of 50, 44 left). He has now bought 5 Third Class tickets himself for Sat 9 Jan, so the real number in hand is 5. **He said to leave the system number at 50 for now** (total 50, sold 0, left 50, open, not on the held list). 50 is NOT stock; the 5 is. Replace it when he says.
