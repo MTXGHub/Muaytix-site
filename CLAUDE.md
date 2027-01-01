@@ -221,6 +221,7 @@ is live now is not known from here.
 **Two pages, a pattern for every event (Jason, 25 December 2026): an evergreen main page that stays all year, and a
 day-dated page for each night.** The rollout starts with Kiatpetch.
 
+- **1 January 2027 (Jason): the day-dated page below is ALSO not fit for purpose** ("a page somebody who has never done web design would have made 15 years ago"). Both Kiatpetch pages are to be redone from scratch to a much higher design standard, in a session with him. Do not offer the current dated page as ready. Ask him for reference pages he likes, render and look at every size myself before showing him.
 - **Day-dated page, `pages/kiatpetch-dated/`**, built from Jason's own brief (he said not to adapt an old page, so it is
   new). Address `/kiatpetch-muay-thai/2026-12-27`. **Everything that changes night to night is in `event.json`**;
   `gen.mjs` writes the paste file and the Tilda settings text; `verify.mjs` proves it (61 checks, real browser, clock
