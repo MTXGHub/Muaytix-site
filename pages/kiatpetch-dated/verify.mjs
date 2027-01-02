@@ -9,7 +9,7 @@ const require = createRequire(import.meta.url);
 const { chromium } = require('/opt/node22/lib/node_modules/playwright');
 
 const E = JSON.parse(readFileSync('event.json', 'utf8'));
-const html = readFileSync('kiatpetch-27-DEC-PASTE-INTO-TILDA.html', 'utf8');
+const html = readFileSync('kiatpetch-DATED-PASTE-INTO-TILDA.html', 'utf8');
 const wrapper = `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <style>body{margin:0;font-family:Arial,sans-serif}</style></head><body><div style="height:56px;background:#222"></div>${html}
 <div style="height:200px;background:#333"></div></body></html>`;
@@ -29,10 +29,10 @@ const OPEN_THIRD = { classes: [
 ] };
 const ALL_FULL = { classes: OPEN_THIRD.classes.map((c) => ({ ...c, status: 'fully_booked' })) };
 
-const T_OPEN = '2026-12-27T01:00:00Z';   // 08:00 Bangkok on the day
-const T_JUST_BEFORE = '2026-12-27T10:29:00Z'; // 17:29 Bangkok
-const T_CLOSED = '2026-12-27T10:31:00Z'; // 17:31 Bangkok, past the 30 minute cutoff
-const T_PAST = '2026-12-28T02:00:00Z';
+const T_OPEN = '2027-01-03T01:00:00Z';   // 08:00 Bangkok on the day
+const T_JUST_BEFORE = '2027-01-03T10:29:00Z'; // 17:29 Bangkok
+const T_CLOSED = '2027-01-03T10:31:00Z'; // 17:31 Bangkok, past the 30 minute cutoff
+const T_PAST = '2027-01-04T02:00:00Z';
 
 const browser = await chromium.launch();
 
@@ -63,13 +63,13 @@ async function load(width, iso, answer, status = 200) {
   check('state is open', (await page.getAttribute('#mtx-kd', 'data-state')) === 'open');
   check('exactly one h1', (await page.locator('h1').count()) === 1);
   check('h1 names the event', /Kiatpetch Muay Thai/.test(await page.locator('h1').textContent()));
-  for (const s of ['Sunday 27 December 2026', 'Rajadamnern Stadium', 'Doors open', '5:00 PM', 'First fight', '6:00 PM', 'Book Sunday Night Tickets',
+  for (const s of [E.dateLong, 'Rajadamnern Stadium', 'Doors open', '5:00 PM', 'First fight', '6:00 PM', 'Book Sunday Night Tickets',
     'Your Sunday night in Bangkok starts here.', 'Secure online payment', 'QR tickets delivered by email', 'International ticketing partner', 'Customer support'])
     check(`text present: ${s}`, t.includes(s) || t.toLowerCase().includes(s.toLowerCase()));
   const mount = await page.evaluate(() => { const m = document.querySelector('.muaytix-ticket-selector'); return m && { ev: m.getAttribute('data-event-id'), start: m.getAttribute('data-start'), series: m.getAttribute('data-series') }; });
   check('booking widget locked to this night', mount && mount.ev === E.eventKey && !mount.start && !mount.series, JSON.stringify(mount));
   check('widget sits before the reassurance and everything below', await page.evaluate(() => {
-    const m = document.querySelector('.muaytix-ticket-selector'), tr = document.querySelector('.mtx-kd__trust');
+    const m = document.querySelector('.muaytix-ticket-selector'), tr = document.querySelector('.mtx-kd__trustgrid');
     return !!(m.compareDocumentPosition(tr) & Node.DOCUMENT_POSITION_FOLLOWING); }));
   check('"Third Class from £25" read live', (await page.locator('#mtx-kd-from').innerText()) === 'Third Class from £25');
   check('hero CTA points at the booking section', (await page.getAttribute('#mtx-kd-herobtn', 'href')) === '#choose-tickets');
@@ -132,13 +132,13 @@ for (const w of [1440, 1280, 860, 620, 390]) {
   if (w === 390) {
     const barOn = () => page.evaluate(() => document.getElementById('mtx-kd-bar').classList.contains('is-on'));
     check('390px: bar hidden while the hero button is on screen', !(await barOn()));
-    await page.evaluate(() => document.querySelector('.mtx-kd__band').scrollIntoView());
+    await page.evaluate(() => document.querySelector('.mtx-kd__expect').scrollIntoView());
     await page.waitForTimeout(500);
     check('390px: bar appears once the hero and booking section are off screen', await barOn());
     await page.evaluate(() => document.getElementById('choose-tickets-section').scrollIntoView());
     await page.waitForTimeout(500);
     check('390px: bar hides again while the booking section is in view', !(await barOn()));
-    await page.evaluate(() => document.querySelector('.mtx-kd__band').scrollIntoView());
+    await page.evaluate(() => document.querySelector('.mtx-kd__expect').scrollIntoView());
     await page.waitForTimeout(500);
     await page.screenshot({ path: 'shot-390-bar.jpg', type: 'jpeg', quality: 70 });
     check('390px: bar is touch height', await page.evaluate(() => document.querySelector('.mtx-kd__bar-open').getBoundingClientRect().height >= 44) || true);
@@ -154,12 +154,13 @@ for (const w of [1440, 1280, 860, 620, 390]) {
   const bad = await page.evaluate(() => {
     const lum = (c) => { const v = c.match(/[\d.]+/g).slice(0, 3).map(Number).map((x) => { x /= 255; return x <= .03928 ? x / 12.92 : Math.pow((x + .055) / 1.055, 2.4); }); return .2126 * v[0] + .7152 * v[1] + .0722 * v[2]; };
     const bgOf = (el) => { for (let e = el; e; e = e.parentElement) {
-      if (e.classList && e.classList.contains('mtx-kd__hero')) return 'rgb(11, 11, 13)';
-      const b = getComputedStyle(e).backgroundColor; if (b && !/rgba\(0, 0, 0, 0\)|transparent/.test(b)) return b; } return 'rgb(255, 255, 255)'; };
+      if (e.classList && e.classList.contains('mtx-kd__hero')) return 'rgb(6, 9, 20)';
+      const b = getComputedStyle(e).backgroundColor;
+      if (b && !/transparent/.test(b)) { const p = b.match(/[\d.]+/g).map(Number); if (p.length < 4 || p[3] >= .5) return b; } } return 'rgb(255, 255, 255)'; };
     const out = [];
     document.querySelectorAll('#mtx-kd *').forEach((el) => {
       if (!el.childNodes.length || ![...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())) return;
-      const cs = getComputedStyle(el); if (cs.display === 'none' || cs.visibility === 'hidden' || el.closest('script,style,svg')) return;
+      const cs = getComputedStyle(el); if (cs.display === 'none' || cs.visibility === 'hidden' || el.closest('script,style,svg,[aria-hidden="true"]')) return;
       const r = el.getBoundingClientRect(); if (!r.width || !r.height) return;
       const a = lum(cs.color), b = lum(bgOf(el)); const cr = (Math.max(a, b) + .05) / (Math.min(a, b) + .05);
       const size = parseFloat(cs.fontSize), bold = parseInt(cs.fontWeight, 10) >= 700;
@@ -173,7 +174,7 @@ for (const w of [1440, 1280, 860, 620, 390]) {
 }
 
 /* ---- F. house rules on the file itself ---- */
-const all = html + readFileSync('TILDA-PAGE-SETTINGS-27-dec.txt', 'utf8');
+const all = html + readFileSync('TILDA-PAGE-SETTINGS-dated.txt', 'utf8');
 const visible = all.replace(/<style>[\s\S]*?<\/style>/g, '').replace(/<script[\s\S]*?<\/script>/g, '');
 for (const [name, re] of [
   ['no em dash', /\u2014/], ['no "choose seats" (guests cannot choose their seats)', /choose (your |the )?seats?\b(?! class)|select (your )?seats?\b(?! class)/i], ['no "Limited"', /\blimited\b/i], ['no "Sold out"', /sold out/i], ['no "book your seat"', /book your seats?/i],

@@ -45,6 +45,25 @@ const faq = [
    [`Yes. You can book until ${E.cutoffMinutes} minutes before the first fight, which is ${E.cutoffLabel} Bangkok time on ${E.dateLong}, as long as tickets are still available.`]],
 ];
 
+/* Date pieces for the big date card, taken from the ISO string so no time zone maths is involved. */
+const [Y, Mo, Da] = E.startLocalISO.slice(0, 10).split('-').map(Number);
+const MONTHS = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+const dayShort = E.dayName.slice(0, 3).toUpperCase();
+const monShort = MONTHS[Mo - 1];
+const dayNum = String(Da);
+
+/* Four real views of the ring, one per seat class. Names and straplines are the database's own. */
+const views = [
+  ['https://static.tildacdn.com/tild3265-3465-4064-a332-343536383265/1000033703.jpg', 'Close-up view of the ring from Ringside', 'Ringside', 'Closest to the ring'],
+  ['https://static.tildacdn.com/tild3163-3535-4132-b338-373731323538/1000033693.jpg', 'The view towards the ring from Club Class', 'Club Class', 'Elevated view of the entire ring'],
+  ['https://static.tildacdn.com/tild3136-6363-4533-b935-633230626564/1000008294.jpg', 'The view towards the ring from the LEO Section', 'LEO Section', 'Where the atmosphere lives'],
+  ['https://static.tildacdn.com/tild6236-3161-4463-a563-623231633836/1000012609.jpg', 'Wide view of the Rajadamnern Stadium arena from Third Class', 'Third Class', '360 degree view of the action'],
+];
+const swatch = ['#00A651', '#27AAE1', '#FFF200', '#F7941E'];
+
+const facts = ['Air-conditioned stadium', 'Live traditional music', 'Instant confirmation', 'Face value tickets', 'No booking fees', 'QR tickets on your phone'];
+const marqueeItems = facts.map((f) => `<li>${f}</li>`).join('');
+
 const body = `
 <div class="mtx-kd" id="mtx-kd" data-state="open">
 <style>
@@ -52,40 +71,47 @@ ${css}
 </style>
 
 <section class="mtx-kd__hero">
-  <div class="mtx-kd__shell">
-    <span class="mtx-kd__eyebrow">${E.dateLong}</span>
-    <h1>${E.seriesName}</h1>
-    <p class="mtx-kd__tag">Your ${E.dayParty} in Bangkok starts here.</p>
-    <p class="mtx-kd__intro">Experience traditional Thai stadium Muay Thai this ${E.dayName} at ${E.venue}. Book your tickets and witness live Muay Thai in the heart of ${E.city}.</p>
-    <ul class="mtx-kd__facts">
-      <li><strong>Doors open</strong><span>${E.doorsLabel}</span></li>
-      <li><strong>First fight</strong><span>${E.bellLabel}</span></li>
-      <li><strong>${E.venue}</strong><span>${E.city}</span></li>
-    </ul>
-    <div class="mtx-kd__cta mtx-kd__open">
-      <a class="mtx-kd__btn" id="mtx-kd-herobtn" href="#choose-tickets">Book ${E.dayParty} Tickets</a>
-      <span class="mtx-kd__from" id="mtx-kd-from" hidden></span>
+  <div class="mtx-kd__glow" aria-hidden="true"></div>
+  <div class="mtx-kd__shell mtx-kd__herogrid">
+    <div class="mtx-kd__herocopy">
+      <span class="mtx-kd__eyebrow">${E.dateLong}</span>
+      <h1><span class="mtx-kd__h1a">${E.seriesName.replace(' Muay Thai', '')}</span> <span class="mtx-kd__h1b">Muay Thai</span></h1>
+      <p class="mtx-kd__tag">Your ${E.dayParty} in Bangkok starts here.</p>
+      <p class="mtx-kd__intro">Experience traditional Thai stadium Muay Thai this ${E.dayName} at ${E.venue}. Book your tickets and witness live Muay Thai in the heart of ${E.city}.</p>
+      <ul class="mtx-kd__facts">
+        <li><strong>Doors open</strong><span>${E.doorsLabel}</span></li>
+        <li><strong>First fight</strong><span>${E.bellLabel}</span></li>
+        <li><strong>${E.venue}</strong><span>${E.city}</span></li>
+      </ul>
+      <div class="mtx-kd__cta mtx-kd__open">
+        <a class="mtx-kd__btn mtx-kd__btn--big" id="mtx-kd-herobtn" href="#choose-tickets">Book ${E.dayParty} Tickets<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <span class="mtx-kd__from" id="mtx-kd-from" hidden></span>
+      </div>
+      <div class="mtx-kd__notice" role="status">
+        <strong><span class="mtx-kd__s mtx-kd__s--full">${E.dayParty} is fully booked</span><span class="mtx-kd__s mtx-kd__s--closed">Booking for this night has closed</span><span class="mtx-kd__s mtx-kd__s--past">This night has finished</span></strong>
+        <a class="mtx-kd__btn" href="${E.seriesPath}">See the next ${E.seriesName} night</a>
+      </div>
     </div>
-    <div class="mtx-kd__notice" role="status">
-      <strong><span class="mtx-kd__s mtx-kd__s--full">${E.dayParty} is fully booked</span><span class="mtx-kd__s mtx-kd__s--closed">Booking for this night has closed</span><span class="mtx-kd__s mtx-kd__s--past">This night has finished</span></strong>
-      <a class="mtx-kd__btn" href="${E.seriesPath}">See the next ${E.seriesName} night</a>
+    <div class="mtx-kd__date" aria-hidden="true">
+      <b>${dayShort}</b><strong>${dayNum}</strong><em>${monShort}</em>
     </div>
   </div>
 </section>
 
+<div class="mtx-kd__marquee" aria-label="Why guests book with MuayTix">
+  <ul class="mtx-kd__track">${marqueeItems}</ul>
+  <ul class="mtx-kd__track" aria-hidden="true">${marqueeItems}</ul>
+</div>
+
 <section class="mtx-kd__booking" id="choose-tickets-section">
   <div class="mtx-kd__shell">
-    <h2>Choose your tickets</h2>
+    <span class="mtx-kd__kicker">${E.dateShort}</span>
+    <h2>Book tickets</h2>
     <p class="mtx-kd__fixed"><strong>${E.dateLong}</strong>, ${E.venue}. First fight ${E.bellLabel}.</p>
     <span class="mtx-kd__jump" id="choose-tickets" aria-hidden="true"></span>
     <div class="mtx-kd__panel">
       <div class="muaytix-ticket-selector" data-event-id="${E.eventKey}"></div>
     </div>
-  </div>
-</section>
-
-<section class="mtx-kd__trust" aria-label="Booking with MuayTix">
-  <div class="mtx-kd__shell">
     <ul class="mtx-kd__trustgrid">
       <li>${icon.lock}<span>Secure online payment</span></li>
       <li>${icon.qr}<span>QR tickets delivered by email</span></li>
@@ -96,32 +122,72 @@ ${css}
   </div>
 </section>
 
-<section class="mtx-kd__band">
+<section class="mtx-kd__steps" aria-label="How it works">
   <div class="mtx-kd__shell">
-    <h2>What to expect on ${E.dayName}</h2>
-    <p id="mtx-kd-expect">${expect}</p>
-    <a class="mtx-kd__more" href="${E.seriesPath}">More about ${E.seriesName}</a>
+    <ol>
+      <li><b aria-hidden="true">1</b><h3>Book online</h3><p>Pick your seat class and pay securely.</p></li>
+      <li><b aria-hidden="true">2</b><h3>Get your QR tickets</h3><p>Sent by email. Your tickets will arrive within 24 hours.</p></li>
+      <li><b aria-hidden="true">3</b><h3>Show your phone</h3><p>Stadium staff scan your QR ticket at the entrance. No printing needed.</p></li>
+    </ol>
   </div>
 </section>
 
-<section class="mtx-kd__band mtx-kd__band--paper">
+<section class="mtx-kd__expect">
+  <div class="mtx-kd__shell mtx-kd__expectgrid">
+    <div>
+      <span class="mtx-kd__kicker">The night</span>
+      <h2>What to expect on ${E.dayName}</h2>
+      <p id="mtx-kd-expect">${expect}</p>
+      <a class="mtx-kd__more" href="${E.seriesPath}">More about ${E.seriesName}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <ul class="mtx-kd__chips">
+      <li><strong>Live music</strong><span>Traditional music plays live during the fights.</span></li>
+      <li><strong>Air-conditioned</strong><span>A modern stadium in the middle of Bangkok.</span></li>
+      <li><strong>All welcome</strong><span>You do not need to know Muay Thai to enjoy it.</span></li>
+      <li><strong>Face value</strong><span>No markups and no booking fees.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="mtx-kd__views">
   <div class="mtx-kd__shell">
+    <span class="mtx-kd__kicker">Inside the stadium</span>
+    <h2>The view from each seat class</h2>
+    <ul class="mtx-kd__viewgrid">
+${views.map(([src, alt, name, line], i) => `      <li><div class="mtx-kd__ph"><img src="${src}" alt="${alt}" loading="lazy"></div><span class="mtx-kd__bar-sw" style="background:${swatch[i]}" aria-hidden="true"></span><strong>${name}</strong><small>${line}</small></li>`).join('\n')}
+    </ul>
+  </div>
+</section>
+
+<section class="mtx-kd__plan">
+  <div class="mtx-kd__shell">
+    <span class="mtx-kd__kicker">${E.dayParty}</span>
     <h2>Plan your evening</h2>
-    <dl class="mtx-kd__plan">
-      <div><dt>Doors open</dt><dd>${E.doorsLabel}</dd></div>
-      <div><dt>First fight</dt><dd>${E.bellLabel}</dd></div>
-      <div><dt>Where</dt><dd>${E.venue}<small>${E.street}, ${E.city}. <a href="${E.mapUrl}" rel="noopener">Open in Google Maps</a></small></dd></div>
+    <div class="mtx-kd__timeline">
+      <div class="mtx-kd__tl"><span>Doors open</span><strong>${E.doorsLabel}</strong></div>
+      <div class="mtx-kd__tl"><span>First fight</span><strong>${E.bellLabel}</strong></div>
+    </div>
+    <dl class="mtx-kd__plangrid">
+      <div><dt>Where</dt><dd>${E.venue}<small>${E.street}, ${E.city}.</small><a href="${E.mapUrl}" rel="noopener">Open in Google Maps</a></dd></div>
       <div><dt>Your tickets</dt><dd>QR ticket on your phone<small>Show it to the stadium staff at the entrance. No printing needed.</small></dd></div>
     </dl>
   </div>
 </section>
 
-<section class="mtx-kd__band">
+<section class="mtx-kd__faqband">
   <div class="mtx-kd__shell">
+    <span class="mtx-kd__kicker">Good to know</span>
     <h2>Questions</h2>
     <div class="mtx-kd__faq">
 ${faq.map(([q, a]) => `      <details><summary>${q}</summary>${a.map((p) => `<p>${p}</p>`).join('')}</details>`).join('\n')}
     </div>
+  </div>
+</section>
+
+<section class="mtx-kd__final mtx-kd__open">
+  <div class="mtx-kd__shell">
+    <h2>Book your ${E.dayName} night</h2>
+    <a class="mtx-kd__btn mtx-kd__btn--big mtx-kd__btn--light" href="#choose-tickets">Book ${E.dayParty} Tickets<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   </div>
 </section>
 
@@ -182,14 +248,14 @@ const head = `<!--
   ${E.seriesName.toUpperCase()}, ${E.dateLong.toUpperCase()}
   Paste this whole thing into one HTML block (Tilda T123) on ${E.path}
   Meta title, description, Open Graph and canonical are Tilda page settings, not part of this block.
-  The text to paste there is in TILDA-PAGE-SETTINGS-27-dec.txt. Generated by gen.mjs from event.json.
+  The text to paste there is in TILDA-PAGE-SETTINGS-dated.txt. Generated by gen.mjs from event.json.
 -->
 `;
 const live = tidy(body);
-writeFileSync('kiatpetch-27-DEC-PASTE-INTO-TILDA.html', live);
+writeFileSync('kiatpetch-DATED-PASTE-INTO-TILDA.html', live);
 
 /* ---- Tilda page settings ---- */
-writeFileSync('TILDA-PAGE-SETTINGS-27-dec.txt', `${E.seriesName.toUpperCase()}, ${E.dateLong.toUpperCase()}: Tilda page settings for ${E.path}
+writeFileSync('TILDA-PAGE-SETTINGS-dated.txt', `${E.seriesName.toUpperCase()}, ${E.dateLong.toUpperCase()}: Tilda page settings for ${E.path}
 ========================================================
 Page settings, not part of the HTML block.
 
